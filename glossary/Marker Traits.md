@@ -22,6 +22,6 @@ tags:
     - `Unpin`: Indicates the type can be safely moved in memory after being pinned.
     - `Sized`: Indicates the type has a known, constant size at compile time (implemented by default for all types unless opted out via `?Sized`).
 - **Architectural Context**: Underpins Rust’s "fearless concurrency" by causing compilation to fail if a thread-unsafe resource (e.g., `Rc<T>` or `*mut c_void`) attempts to cross thread boundaries in Tokio async tasks.
-- **Curriculum Reference**: [[chapter_4_cargo_workspaces,_multi-crate_monorepos,_and_domain_modeling|Chapter 4]], [[chapter_5_concurrency_foundations_and_asynchronous_runtime_mechanics|Chapter 5]], [[chapter_14_modern_web_frontends_with_rust_and_webassembly|Chapter 14]].
+- **Curriculum Reference**: [[chapter_4_cargo_workspaces_multi-crate_monorepos_and_domain_modeling|Chapter 4]], [[chapter_5_concurrency_foundations_and_asynchronous_runtime_mechanics|Chapter 5]], [[chapter_14_modern_web_frontends_with_rust_and_webassembly|Chapter 14]].
 
 Part of [[Master Systems Architecture Glossary]] → _Type System, Traits, and Polymorphism_

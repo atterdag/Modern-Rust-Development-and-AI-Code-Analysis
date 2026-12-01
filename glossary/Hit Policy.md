@@ -18,6 +18,6 @@ tags:
         - `Collect (C)`: Aggregates all matching rule outputs into an array (optionally applying operators: sum `C+`, count `C#`, min `C<`, max `C>`).
         - `Rule Order (R)`: Returns all matching outputs sorted in the order rules appear in the table.
 - **Architectural Context**: Defines deterministic governance logic for compliance auditing, threat scoring, and alert routing.
-- **Curriculum Reference**: [[chapter_12_executing_decision_model_and_notation_(dmn)_decision_tables|Chapter 12]].
+- **Curriculum Reference**: [[chapter_12_executing_decision_model_and_notation_dmn_decision_tables|Chapter 12]].
 
 Part of [[Master Systems Architecture Glossary]] → _Formal Decision Modeling and Grammar Parsing (DMN & FEEL)_
