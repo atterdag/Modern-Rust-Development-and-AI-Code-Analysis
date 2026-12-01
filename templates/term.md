@@ -1,8 +1,16 @@
 ---
 aliases: []
+description: ""
+type: "glossary-term"
 domain: ""
+part:
+part_title: ""
+introduced_in: ""
+chapters: []
+prerequisites: []
+related: []
 tags:
-  - glossary
+  - "glossary"
 ---
 
 # Term
