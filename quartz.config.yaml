@@ -27,6 +27,9 @@ plugins:
   # Frontmatter is curriculum metadata for authors and tools, not for readers.
   - source: "@quartz-community/note-properties"
     enabled: false
+  # No date and reading-time line under page titles.
+  - source: "@quartz-community/content-meta"
+    enabled: false
   # Sort by first tag, Z to A, so the Foreword (tag "foreword") comes before
   # the chapters (tag "chapter"); chapters then sort by title in natural order.
   - source: "@quartz-community/explorer"
