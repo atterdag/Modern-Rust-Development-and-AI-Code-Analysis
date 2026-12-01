@@ -24,6 +24,15 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0 # full history, for created and modified dates
+      # Quartz builds the home page from index.md; in the vault it is
+      # OVERVIEW.md. Renamed, and links to it repointed, in this build
+      # checkout only.
+      - name: Use OVERVIEW.md as the home page
+        run: |
+          if [ -f OVERVIEW.md ] && [ ! -f index.md ] && [ ! -f INDEX.md ]; then
+            mv OVERVIEW.md index.md
+            grep -rlZ --include='*.md' '\[\[OVERVIEW[]|#]' . | xargs -0 -r sed -i 's/\[\[OVERVIEW\([]|#]\)/[[index\1/g'
+          fi
       # Links the first mention of each glossary term on every page. Edits
       # only this build checkout; the notes in the repository are unchanged.
       - name: Link glossary terms

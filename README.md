@@ -1,12 +1,12 @@
 ---
-title: "Rust to rule them all!"
-description: "Why Rust suits AI-assisted software engineering, and an overview of the six-part learning path from core language to production deployment."
-type: "overview"
+title: Rust to rule them all!
+description: Why Rust suits AI-assisted software engineering, and an overview of the six-part learning path from core language to production deployment.
+type: overview
 audience:
-  - "Software engineers moving from Perl, Python or other dynamic languages to Rust"
-start_here: "[[INDEX|Rust Learning Path Primer]]"
+  - Software engineers moving from Perl, Python or other dynamic languages to Rust
+start_here: "[[OVERVIEW|Rust Learning Path Primer]]"
 tags:
-  - "overview"
+  - overview
 ---
 
 # Rust to rule them all!
