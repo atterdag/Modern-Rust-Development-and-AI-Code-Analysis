@@ -248,7 +248,7 @@ pub async fn create_mongo_client(config: &MongoConfig) -> Result<Client, mongodb
 
     // Enable network wire compression to minimize network I/O overhead
     options.compressors = Some(vec![
-        Compressor::Zstandard { level: Some(3) },
+        Compressor::Zstd { level: Some(3) },
         Compressor::Snappy,
     ]);
 
@@ -310,6 +310,7 @@ Directly serializing a `chrono::DateTime` without formatting can cause truncatio
 use chrono::{DateTime, Utc};
 use mongodb::bson::{doc, Document};
 use serde::{Deserialize, Serialize};
+use serde::de::Error as _;
 use std::collections::HashMap;
 use uuid::Uuid;
 

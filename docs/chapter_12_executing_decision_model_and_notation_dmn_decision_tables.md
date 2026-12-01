@@ -276,7 +276,7 @@ pub struct DmnXmlParser;
 impl DmnXmlParser {
     pub fn parse<R: BufRead>(reader: R) -> Result<DmnDefinitions, DmnError> {
         let mut xml = Reader::from_reader(reader);
-        xml.trim_text(true);
+        xml.config_mut().trim_text(true);
 
         let mut buf = Vec::new();
         let mut def_id = String::new();
@@ -529,7 +529,7 @@ impl DmnXmlParser {
 
     fn extract_attr(e: &BytesStart, name: &str) -> Result<Option<String>, DmnError> {
         for attr in e.attributes() {
-            let attr = attr.map_err(DmnError::Xml)?;
+            let attr = attr.map_err(|e| DmnError::Xml(e.into()))?;
             if attr.key.local_name().as_ref() == name.as_bytes() {
                 return Ok(Some(attr.unescape_value()?.trim().to_string()));
             }
@@ -1046,6 +1046,7 @@ Because compiled DMN AST structures are purely immutable once parsed, they can b
 
 use std::sync::Arc;
 use rust_decimal::Decimal;
+use rust_decimal::prelude::ToPrimitive;
 use domain::models::TelemetryPayload;
 use feel_engine::ast::FeelValue;
 use feel_engine::context::FeelContext;

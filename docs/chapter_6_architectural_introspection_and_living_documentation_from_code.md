@@ -306,6 +306,8 @@ pub struct IngestionResponse {
 We now tie these schemas to an OpenAPI document declaration using the `#[derive(OpenApi)]` macro:
 
 ```rust
+use utoipa::OpenApi;
+
 #[derive(OpenApi)]
 #[openapi(
     paths(),

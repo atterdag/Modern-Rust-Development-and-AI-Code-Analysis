@@ -199,7 +199,7 @@ pub fn IngestionMetricsPanel() -> impl IntoView {
             </div>
             <div class="metric-row">
                 <span>"Calculated Error Rate:"</span>
-                <span class=move || if error_rate_percentage.get() > 5.0 { "rate-critical" } else { "rate-normal" }>
+                <span class=move || { if error_rate_percentage.get() > 5.0 { "rate-critical" } else { "rate-normal" } }>
                     {move || format!("{:.2}%", error_rate_percentage.get())}
                 </span>
             </div>
@@ -390,8 +390,8 @@ pub fn LiveFeelRuleValidator() -> impl IntoView {
 
         // 2. Construct dynamic evaluation context from client signals
         let mut context = FeelContext::new();
-        context.insert("payload.cpu_utilization", FeelValue::Decimal(sample_cpu.get().to_string().parse().unwrap()));
-        context.insert("payload.active_connections", FeelValue::Integer(sample_connections.get() as i64));
+        context.insert("payload.cpu_utilization", FeelValue::Number(sample_cpu.get().to_string().parse().unwrap()));
+        context.insert("payload.active_connections", FeelValue::Number(rust_decimal::Decimal::from(sample_connections.get())));
 
         // 3. Execute tree-walk interpreter in browser linear memory
         match FeelEvaluator::evaluate(&parsed_ast, &context) {
@@ -710,6 +710,7 @@ Testing WebAssembly applications requires verifying both the Rust reactive graph
 use wasm_bindgen_test::*;
 use leptos::*;
 use web_sys::HtmlElement;
+use wasm_bindgen::JsCast;
 
 // Configure test runner for browser execution
 wasm_bindgen_test_configure!(run_in_browser);

@@ -277,6 +277,7 @@ In Python, type conversion is implicit or performed via ad-hoc constructors (`di
 
 ```rust
 use std::convert::TryFrom;
+use std::fmt;
 
 #[derive(Debug, PartialEq, Eq)]
 pub struct InvalidLevelError(pub String);
@@ -292,7 +293,8 @@ impl std::error::Error for InvalidLevelError {}
 impl TryFrom<&str> for TelemetryLevel {
     type Error = InvalidLevelError;
 
-    fn try_from(value: &str) -> Result<Self, Self::Error> {
+    // `Self::Error` would be ambiguous here, because TelemetryLevel has a variant named `Error`.
+    fn try_from(value: &str) -> Result<Self, InvalidLevelError> {
         match value.trim().to_uppercase().as_str() {
             "TRACE" => Ok(Self::Trace),
             "DEBUG" => Ok(Self::Debug),
@@ -495,6 +497,8 @@ pub struct StructuredLogEvent {
 Serde can deserialize strings without allocating new heap memory by deserializing into borrowed string slices (`&'a str`) that point directly into the input buffer:
 
 ```rust
+use serde::Deserialize;
+
 #[derive(Deserialize, Debug)]
 pub struct BorrowedLogEvent<'a> {
     pub timestamp: u64,

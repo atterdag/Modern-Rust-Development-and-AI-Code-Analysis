@@ -464,6 +464,7 @@ use serde::Serialize;
 use std::sync::Arc;
 use std::time::Duration;
 use tokio::time::timeout;
+use rdkafka::producer::Producer;
 
 #[derive(Debug, Serialize)]
 pub struct SubsystemHealth {

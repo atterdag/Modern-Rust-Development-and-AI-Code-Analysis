@@ -349,7 +349,7 @@ fn parse_string(input: &str) -> IResult<&str, FeelLiteral<'_>> {
 
 /// Parses an unquoted FEEL identifier.
 /// FEEL allows letters, digits, and underscores in identifiers.
-pub fn parse_identifier(input: &str) -> IResult<&str, &'str> {
+pub fn parse_identifier(input: &str) -> IResult<&str, &str> {
     recognize(pair(
         take_while1(|c: char| c.is_alphabetic() || c == '_'),
         take_while(|c: char| c.is_alphanumeric() || c == '_'),
@@ -492,7 +492,7 @@ fn parse_multiplicative(input: &str) -> IResult<&str, FeelExpr<'_>> {
     let (mut remaining, mut expr) = parse_path(input)?;
 
     loop {
-        let op_parser = alt((
+        let mut op_parser = alt((
             value(BinaryOp::Mul, ws(char('*'))),
             value(BinaryOp::Div, ws(char('/'))),
         ));
@@ -519,7 +519,7 @@ fn parse_additive(input: &str) -> IResult<&str, FeelExpr<'_>> {
     let (mut remaining, mut expr) = parse_multiplicative(input)?;
 
     loop {
-        let op_parser = alt((
+        let mut op_parser = alt((
             value(BinaryOp::Add, ws(char('+'))),
             value(BinaryOp::Sub, ws(char('-'))),
         ));
@@ -545,7 +545,7 @@ fn parse_additive(input: &str) -> IResult<&str, FeelExpr<'_>> {
 fn parse_comparison_expr(input: &str) -> IResult<&str, FeelExpr<'_>> {
     let (remaining, left) = parse_additive(input)?;
 
-    let op_parser = alt((
+    let mut op_parser = alt((
         value(BinaryOp::LessOrEqual, ws(tag("<="))),
         value(BinaryOp::GreaterOrEqual, ws(tag(">="))),
         value(BinaryOp::NotEqual, ws(tag("!="))),
@@ -574,7 +574,7 @@ pub fn parse_expression(input: &str) -> IResult<&str, FeelExpr<'_>> {
     let (mut remaining, mut expr) = parse_comparison_expr(input)?;
 
     loop {
-        let op_parser = alt((
+        let mut op_parser = alt((
             value(BinaryOp::And, ws(tag("and"))),
             value(BinaryOp::Or, ws(tag("or"))),
         ));

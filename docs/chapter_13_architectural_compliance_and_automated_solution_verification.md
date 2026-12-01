@@ -265,10 +265,10 @@ Once AST traversal completes, the metadata is serialized into a dynamic `FeelVal
 
 use feel_engine::ast::FeelValue;
 use crate::extractor::ModuleMetrics;
-use std::collections::HashMap;
+use std::collections::BTreeMap;
 
 pub fn module_to_feel_context(module: &ModuleMetrics) -> FeelValue {
-    let mut ctx = HashMap::new();
+    let mut ctx = BTreeMap::new();
 
     ctx.insert("crate_name".to_string(), FeelValue::String(module.crate_name.clone()));
     ctx.insert("file_path".to_string(), FeelValue::String(module.file_path.clone()));
@@ -279,7 +279,7 @@ pub fn module_to_feel_context(module: &ModuleMetrics) -> FeelValue {
     ctx.insert("imports".to_string(), FeelValue::List(imports));
 
     let structs = module.structs.iter().map(|s| {
-        let mut s_map = HashMap::new();
+        let mut s_map = BTreeMap::new();
         s_map.insert("name".to_string(), FeelValue::String(s.name.clone()));
         s_map.insert("visibility".to_string(), FeelValue::String(s.visibility.clone()));
         
@@ -287,7 +287,7 @@ pub fn module_to_feel_context(module: &ModuleMetrics) -> FeelValue {
         s_map.insert("derives".to_string(), FeelValue::List(derives));
 
         let fields = s.fields.iter().map(|f| {
-            let mut f_map = HashMap::new();
+            let mut f_map = BTreeMap::new();
             f_map.insert("name".to_string(), FeelValue::String(f.name.clone()));
             f_map.insert("type".to_string(), FeelValue::String(f.type_name.clone()));
             let attrs = f.attributes.iter().map(|a| FeelValue::String(a.clone())).collect();
@@ -301,7 +301,7 @@ pub fn module_to_feel_context(module: &ModuleMetrics) -> FeelValue {
     ctx.insert("structs".to_string(), FeelValue::List(structs));
 
     let calls = module.function_calls.iter().map(|c| {
-        let mut c_map = HashMap::new();
+        let mut c_map = BTreeMap::new();
         c_map.insert("caller".to_string(), FeelValue::String(c.caller_function.clone()));
         c_map.insert("callee".to_string(), FeelValue::String(c.callee_path.clone()));
         c_map.insert("is_async".to_string(), FeelValue::Boolean(c.is_inside_async));
@@ -439,7 +439,7 @@ impl StaticVerificationEngine {
 
             // Evaluate imports against DMN rules
             for import in &metrics.imports {
-                let mut eval_context = std::collections::HashMap::new();
+                let mut eval_context = std::collections::BTreeMap::new();
                 eval_context.insert("crate_name".to_string(), FeelValue::String(crate_name.to_string()));
                 eval_context.insert("import_path".to_string(), FeelValue::String(import.clone()));
                 eval_context.insert("call_path".to_string(), FeelValue::Null);
@@ -455,7 +455,7 @@ impl StaticVerificationEngine {
 
             // Evaluate function calls against DMN rules
             for call in &metrics.function_calls {
-                let mut eval_context = std::collections::HashMap::new();
+                let mut eval_context = std::collections::BTreeMap::new();
                 eval_context.insert("crate_name".to_string(), FeelValue::String(crate_name.to_string()));
                 eval_context.insert("import_path".to_string(), FeelValue::Null);
                 eval_context.insert("call_path".to_string(), FeelValue::String(call.callee_path.clone()));
@@ -565,7 +565,7 @@ impl RuntimeConformanceEngine {
     fn process_telemetry_event(&self, payload: &[u8]) -> Result<()> {
         let json_val: serde_json::Value = serde_json::from_slice(payload)?;
         
-        let mut context_map = std::collections::HashMap::new();
+        let mut context_map = std::collections::BTreeMap::new();
         if let Some(service) = json_val.get("service_name").and_then(|v| v.as_str()) {
             context_map.insert("service_name".to_string(), FeelValue::String(service.to_string()));
         }

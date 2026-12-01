@@ -93,7 +93,7 @@ In Axum, a handler is any asynchronous function whose arguments implement the `F
 ```rust
 pub async fn ingest_telemetry_handler(
     State(state): State<Arc<AppState>>,
-    HeaderMap(headers): HeaderMap,
+    headers: HeaderMap,
     Json(payload): Json<IngestTelemetryRequest>,
 ) -> Result<impl IntoResponse, AppError> {
     // Handler logic executing against validated data
@@ -529,7 +529,7 @@ impl AppState {
 // 4. ROUTE HANDLERS
 // =============================================================================
 
-#[instrument(skip(state))]
+#[instrument(skip(_state))]
 pub async fn health_check(State(_state): State<AppState>) -> impl IntoResponse {
     (StatusCode::OK, Json(serde_json::json!({ "status": "UP" })))
 }
