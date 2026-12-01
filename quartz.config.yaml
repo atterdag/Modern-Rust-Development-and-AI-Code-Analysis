@@ -1,0 +1,24 @@
+# Quartz site configuration, read by .github/workflows/deploy.yml.
+# Only the differences from Quartz's default configuration are listed here.
+# Reference: https://quartz.jzhao.xyz/configuration
+extends: default
+configuration:
+  pageTitle: Rust to rule them all
+  # Project Pages under the atterdag.github.io user site, which serves the
+  # custom domain atterdag.lemche.net.
+  baseUrl: atterdag.lemche.net/Modern-Rust-Development-and-AI-Code-Analysis
+  analytics: null
+  ignorePatterns:
+    - private
+    - templates
+    - .obsidian
+    - .trash
+    - .claude
+    - .vscode
+    - .github
+    - .directory
+plugins:
+  # The custom domain belongs to the atterdag.github.io repository; this
+  # site must not write a CNAME file of its own.
+  - source: "@quartz-community/cname"
+    enabled: false
