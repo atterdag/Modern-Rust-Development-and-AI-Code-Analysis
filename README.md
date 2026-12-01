@@ -11,7 +11,7 @@ tags:
 
 # Rust to rule them all!
 
-![[assets/images/rust-to-rule-them-all.jpeg]]
+![alt text](assets/images/rust-to-rule-them-all.jpeg "Rust to rule them all!")
 
 ## _Why Rust?_
 
