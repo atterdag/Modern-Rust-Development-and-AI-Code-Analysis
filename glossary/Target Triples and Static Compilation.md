@@ -6,9 +6,22 @@ aliases:
   - "static compilation"
   - "statically linked"
   - "musl"
+description: "A string identifier defining the target architecture, vendor, operating system, and ABI environment (e.g., x8664-unknown-linux-musl vs x8664-unknown-linux-gnu)."
+type: "glossary-term"
 domain: "Compilation, Cargo Toolchain, and Workspaces"
+part: 6
+part_title: "Hardened Packaging, Containerization & Production Operations"
+introduced_in: "[[chapter_16_hardened_containers_and_distroless_deployments|Chapter 16]]"
+chapters:
+  - "[[chapter_16_hardened_containers_and_distroless_deployments|Chapter 16]]"
+  - "[[chapter_17_standalone_linux_binaries_native_gui_distribution_and_production_operations|Chapter 17]]"
+prerequisites: []
+related:
+  - "[[Distroless Container Images]]"
+  - "[[Flatpak and AppImage]]"
+  - "[[WebAssembly]]"
 tags:
-  - glossary
+  - "glossary"
 ---
 
 # Target Triples and Static Compilation (`musl` vs `glibc`)

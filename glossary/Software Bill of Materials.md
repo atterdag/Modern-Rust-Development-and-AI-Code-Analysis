@@ -4,9 +4,22 @@ aliases:
   - "SBOM"
   - "SBOMs"
   - "cargo-deny"
+description: "Automated dependency auditing tools that validate the entire software supply chain against corporate security, licensing, and freshness standards."
+type: "glossary-term"
 domain: "Architectural Introspection and Living Documentation"
+part: 2
+part_title: "Codebase Architecture, Multi-Crate Monorepos & Living Documentation"
+introduced_in: "[[chapter_6_architectural_introspection_and_living_documentation_from_code|Chapter 6]]"
+chapters:
+  - "[[chapter_6_architectural_introspection_and_living_documentation_from_code|Chapter 6]]"
+  - "[[chapter_16_hardened_containers_and_distroless_deployments|Chapter 16]]"
+prerequisites:
+  - "[[Cargo Workspace]]"
+related:
+  - "[[Distroless Container Images]]"
+  - "[[Living Documentation]]"
 tags:
-  - glossary
+  - "glossary"
 ---
 
 # Software Bill of Materials (SBOM) and `cargo-deny`

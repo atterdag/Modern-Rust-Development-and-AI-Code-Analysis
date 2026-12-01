@@ -2,9 +2,21 @@
 aliases:
   - "Flatpak"
   - "AppImage"
+description: "Universal packaging formats for distributing desktop applications across all Linux distributions without dependency conflicts."
+type: "glossary-term"
 domain: "User Interfaces, Native Desktop, WebAssembly, and Production Deployment"
+part: 6
+part_title: "Hardened Packaging, Containerization & Production Operations"
+introduced_in: "[[chapter_17_standalone_linux_binaries_native_gui_distribution_and_production_operations|Chapter 17]]"
+chapters:
+  - "[[chapter_17_standalone_linux_binaries_native_gui_distribution_and_production_operations|Chapter 17]]"
+prerequisites:
+  - "[[Target Triples and Static Compilation]]"
+related:
+  - "[[Hardware Acceleration vs Software Fallback]]"
+  - "[[Wayland vs X11]]"
 tags:
-  - glossary
+  - "glossary"
 ---
 
 # Flatpak and AppImage

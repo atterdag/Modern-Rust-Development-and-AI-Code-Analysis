@@ -3,9 +3,22 @@ aliases:
   - "Clippy and Clippy Lint Groups"
   - "Clippy lint groups"
   - "cargo clippy"
+description: "The official Rust static analysis and linting engine, designed to catch common programming errors, performance anti-patterns, and stylistic non-idiomatic code."
+type: "glossary-term"
 domain: "Compilation, Cargo Toolchain, and Workspaces"
+part: 0
+part_title: "Foundational Overview and Systems Transition"
+introduced_in: "[[chapter_0_paradigm_shift|Chapter 0]]"
+chapters:
+  - "[[chapter_0_paradigm_shift|Chapter 0]]"
+  - "[[chapter_1_getting_started_with_rust_development|Chapter 1]]"
+  - "[[chapter_6_architectural_introspection_and_living_documentation_from_code|Chapter 6]]"
+prerequisites: []
+related:
+  - "[[Cargo Workspace]]"
+  - "[[Workspace Inheritance]]"
 tags:
-  - glossary
+  - "glossary"
 ---
 
 # Clippy and Clippy Lint Groups

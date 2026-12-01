@@ -3,9 +3,21 @@ aliases:
   - "Cooperative-Sticky Rebalance Protocol"
   - "cooperative-sticky"
   - "cooperative rebalancing"
+description: "An advanced Kafka consumer group protocol that reassigns partitions across consumers incrementally without stopping untouched processing threads."
+type: "glossary-term"
 domain: "Event-Driven Streaming and Messaging"
+part: 3
+part_title: "Enterprise Backend Services, Persistence & Event Streaming"
+introduced_in: "[[chapter_10_event-driven_streaming_with_apache_kafka|Chapter 10]]"
+chapters:
+  - "[[chapter_10_event-driven_streaming_with_apache_kafka|Chapter 10]]"
+prerequisites:
+  - "[[Partition Key Routing]]"
+related:
+  - "[[Producer Idempotence]]"
+  - "[[Cancellation Safety]]"
 tags:
-  - glossary
+  - "glossary"
 ---
 
 # Cooperative-Sticky Rebalance Protocol

@@ -4,9 +4,23 @@ aliases:
   - "algebraic data type"
   - "ADT"
   - "ADTs"
+description: "A type system feature where complex types are formed by combining other types via Product types (tuples, structs) and Sum types (tagged unions, enums)."
+type: "glossary-term"
 domain: "Domain Modeling and Idiomatic Design Patterns"
+part: 0
+part_title: "Foundational Overview and Systems Transition"
+introduced_in: "[[chapter_0_paradigm_shift|Chapter 0]]"
+chapters:
+  - "[[chapter_0_paradigm_shift|Chapter 0]]"
+  - "[[chapter_1_getting_started_with_rust_development|Chapter 1]]"
+  - "[[chapter_4_cargo_workspaces_multi-crate_monorepos_and_domain_modeling|Chapter 4]]"
+prerequisites: []
+related:
+  - "[[Tagged Unions]]"
+  - "[[Pattern Matching]]"
+  - "[[Option and Result]]"
 tags:
-  - glossary
+  - "glossary"
 ---
 
 # Algebraic Data Types (ADT)

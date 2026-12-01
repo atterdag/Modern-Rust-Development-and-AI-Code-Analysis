@@ -1,8 +1,21 @@
 ---
 aliases: []
+description: "A design pattern allowing data to be modified even when held through an immutable reference (&T)."
+type: "glossary-term"
 domain: "Domain Modeling and Idiomatic Design Patterns"
+part: 2
+part_title: "Codebase Architecture, Multi-Crate Monorepos & Living Documentation"
+introduced_in: "[[chapter_5_concurrency_foundations_and_asynchronous_runtime_mechanics|Chapter 5]]"
+chapters:
+  - "[[chapter_5_concurrency_foundations_and_asynchronous_runtime_mechanics|Chapter 5]]"
+  - "[[chapter_7_production_rest_api_architecture_with_axum|Chapter 7]]"
+prerequisites:
+  - "[[Aliasing XOR Mutability]]"
+related:
+  - "[[Smart Pointers]]"
+  - "[[Lock Poisoning]]"
 tags:
-  - glossary
+  - "glossary"
 ---
 
 # Interior Mutability

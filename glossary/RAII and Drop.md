@@ -4,9 +4,23 @@ aliases:
   - "RAII"
   - "Resource Acquisition Is Initialization"
   - "Drop trait"
+description: "A resource management pattern where resource lifecycles are directly tied to variable scope. When an owner variable exits scope, the compiler automatically invokes its destructor via the Drop trait."
+type: "glossary-term"
 domain: "Memory Representation, Ownership, and Lifetimes"
+part: 0
+part_title: "Foundational Overview and Systems Transition"
+introduced_in: "[[chapter_0_paradigm_shift|Chapter 0]]"
+chapters:
+  - "[[chapter_0_paradigm_shift|Chapter 0]]"
+  - "[[chapter_2_demystifying_the_borrow_checker|Chapter 2]]"
+  - "[[chapter_8_relational_persistence_with_postgresql_and_sqlx|Chapter 8]]"
+prerequisites:
+  - "[[Move Semantics]]"
+related:
+  - "[[Cancellation Safety]]"
+  - "[[Smart Pointers]]"
 tags:
-  - glossary
+  - "glossary"
 ---
 
 # Resource Acquisition Is Initialization (RAII) and `Drop`

@@ -2,9 +2,21 @@
 aliases:
   - "poisoned lock"
   - "poisoned mutex"
+description: "A safety condition where a thread panics while holding an exclusive lock on a std::sync::Mutex or RwLock, leaving the guarded data in a potentially inconsistent state."
+type: "glossary-term"
 domain: "Error Architecture, Diagnostics, and Handling"
+part: 2
+part_title: "Codebase Architecture, Multi-Crate Monorepos & Living Documentation"
+introduced_in: "[[chapter_5_concurrency_foundations_and_asynchronous_runtime_mechanics|Chapter 5]]"
+chapters:
+  - "[[chapter_5_concurrency_foundations_and_asynchronous_runtime_mechanics|Chapter 5]]"
+prerequisites:
+  - "[[Interior Mutability]]"
+  - "[[Smart Pointers]]"
+related:
+  - "[[Marker Traits]]"
 tags:
-  - glossary
+  - "glossary"
 ---
 
 # Lock Poisoning

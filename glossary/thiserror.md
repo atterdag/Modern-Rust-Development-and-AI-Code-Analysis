@@ -1,9 +1,25 @@
 ---
 aliases:
   - "thiserror Crate"
+description: "A standard ecosystem library providing derive macros (#[derive(Error)]) to construct strongly typed, domain-specific error enumerations for libraries and domain crates."
+type: "glossary-term"
 domain: "Error Architecture, Diagnostics, and Handling"
+part: 1
+part_title: "Core Language & Systems Memory Architecture"
+introduced_in: "[[chapter_3_traits_generics_and_industrial_error_architecture|Chapter 3]]"
+chapters:
+  - "[[chapter_3_traits_generics_and_industrial_error_architecture|Chapter 3]]"
+  - "[[chapter_7_production_rest_api_architecture_with_axum|Chapter 7]]"
+  - "[[chapter_11_parsing_and_interpreting_the_feel_protocol|Chapter 11]]"
+prerequisites:
+  - "[[Option and Result]]"
+  - "[[Tagged Unions]]"
+  - "[[Traits]]"
+related:
+  - "[[anyhow]]"
+  - "[[Question Mark Operator]]"
 tags:
-  - glossary
+  - "glossary"
 ---
 
 # `thiserror` Crate

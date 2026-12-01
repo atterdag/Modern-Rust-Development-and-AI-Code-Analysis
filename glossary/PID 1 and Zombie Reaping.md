@@ -5,9 +5,21 @@ aliases:
   - "zombie process"
   - "zombie processes"
   - "zombie reaping"
+description: "The responsibilities of the root process running inside a Linux container namespace."
+type: "glossary-term"
 domain: "User Interfaces, Native Desktop, WebAssembly, and Production Deployment"
+part: 6
+part_title: "Hardened Packaging, Containerization & Production Operations"
+introduced_in: "[[chapter_16_hardened_containers_and_distroless_deployments|Chapter 16]]"
+chapters:
+  - "[[chapter_16_hardened_containers_and_distroless_deployments|Chapter 16]]"
+prerequisites:
+  - "[[Distroless Container Images]]"
+related:
+  - "[[Tokio Runtime]]"
+  - "[[Cancellation Safety]]"
 tags:
-  - glossary
+  - "glossary"
 ---
 
 # Linux PID 1 and Zombie Process Reaping

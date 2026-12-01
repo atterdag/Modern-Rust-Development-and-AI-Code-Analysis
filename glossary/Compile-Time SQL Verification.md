@@ -3,9 +3,21 @@ aliases:
   - "Compile-Time SQL Verification (sqlx::query!)"
   - "sqlx::query!"
   - "query!"
+description: "A feature of the SQLx database library that validates SQL query syntax, table names, and column types against a real database schema during cargo build."
+type: "glossary-term"
 domain: "Relational and Document Persistence"
+part: 3
+part_title: "Enterprise Backend Services, Persistence & Event Streaming"
+introduced_in: "[[chapter_8_relational_persistence_with_postgresql_and_sqlx|Chapter 8]]"
+chapters:
+  - "[[chapter_8_relational_persistence_with_postgresql_and_sqlx|Chapter 8]]"
+prerequisites:
+  - "[[Option and Result]]"
+related:
+  - "[[SQLx Offline Mode]]"
+  - "[[Newtype Pattern]]"
 tags:
-  - glossary
+  - "glossary"
 ---
 
 # Compile-Time SQL Verification (`sqlx::query!`)

@@ -4,9 +4,23 @@ aliases:
   - "parser combinator"
   - "nom"
   - "chumsky"
+description: "A functional programming technique where small, dedicated parsing functions (recognizing integers, whitespace, identifiers) are composed using higher-order combinators (alt, tuple, many0) to parse complex formal grammars."
+type: "glossary-term"
 domain: "Formal Decision Modeling and Grammar Parsing (DMN & FEEL)"
+part: 4
+part_title: "Business Rule Engines & Formal Verification (DMN & FEEL)"
+introduced_in: "[[chapter_11_parsing_and_interpreting_the_feel_protocol|Chapter 11]]"
+chapters:
+  - "[[chapter_11_parsing_and_interpreting_the_feel_protocol|Chapter 11]]"
+prerequisites:
+  - "[[Slices]]"
+  - "[[Option and Result]]"
+related:
+  - "[[Abstract Syntax Tree]]"
+  - "[[Zero-Copy Architecture]]"
+  - "[[FEEL]]"
 tags:
-  - glossary
+  - "glossary"
 ---
 
 # Parser Combinators (`nom` and `chumsky`)

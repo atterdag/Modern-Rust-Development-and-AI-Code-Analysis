@@ -5,9 +5,21 @@ aliases:
   - "dead letter queue"
   - "poison pill"
   - "poison message"
+description: "A queue that isolates poison-pill messages, which repeatedly fail processing, so the consumer can continue."
+type: "glossary-term"
 domain: "Event-Driven Streaming and Messaging"
+part: 3
+part_title: "Enterprise Backend Services, Persistence & Event Streaming"
+introduced_in: "[[chapter_10_event-driven_streaming_with_apache_kafka|Chapter 10]]"
+chapters:
+  - "[[chapter_10_event-driven_streaming_with_apache_kafka|Chapter 10]]"
+prerequisites:
+  - "[[Partition Key Routing]]"
+related:
+  - "[[Producer Idempotence]]"
+  - "[[Bounded vs Unbounded Channels]]"
 tags:
-  - glossary
+  - "glossary"
 ---
 
 # Poison Pill and Dead-Letter Queue (DLQ)

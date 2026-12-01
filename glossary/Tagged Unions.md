@@ -4,9 +4,23 @@ aliases:
   - "tagged union"
   - "sum type"
   - "sum types"
+description: "An enumeration where each variant can encapsulate distinct, heterogeneous data payloads (scalars, tuples, or anonymous structs)."
+type: "glossary-term"
 domain: "Domain Modeling and Idiomatic Design Patterns"
+part: 1
+part_title: "Core Language & Systems Memory Architecture"
+introduced_in: "[[chapter_1_getting_started_with_rust_development|Chapter 1]]"
+chapters:
+  - "[[chapter_1_getting_started_with_rust_development|Chapter 1]]"
+  - "[[chapter_4_cargo_workspaces_multi-crate_monorepos_and_domain_modeling|Chapter 4]]"
+  - "[[chapter_11_parsing_and_interpreting_the_feel_protocol|Chapter 11]]"
+prerequisites:
+  - "[[Algebraic Data Types]]"
+related:
+  - "[[Pattern Matching]]"
+  - "[[Option and Result]]"
 tags:
-  - glossary
+  - "glossary"
 ---
 
 # Tagged Unions (Enums with Payloads)

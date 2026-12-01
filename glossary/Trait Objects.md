@@ -5,9 +5,24 @@ aliases:
   - "dynamic dispatch"
   - "dyn Trait"
   - "vtable"
+description: "A mechanism enabling runtime polymorphism by abstracting multiple heterogeneous types behind a single pointer type (e.g., Box<dyn LogSource> or &mut dyn StorageAdapter)."
+type: "glossary-term"
 domain: "Type System, Traits, and Polymorphism"
+part: 1
+part_title: "Core Language & Systems Memory Architecture"
+introduced_in: "[[chapter_3_traits_generics_and_industrial_error_architecture|Chapter 3]]"
+chapters:
+  - "[[chapter_3_traits_generics_and_industrial_error_architecture|Chapter 3]]"
+  - "[[chapter_7_production_rest_api_architecture_with_axum|Chapter 7]]"
+  - "[[chapter_15_native_linux_desktop_gui_applications|Chapter 15]]"
+prerequisites:
+  - "[[Traits]]"
+  - "[[Dynamically Sized Types and Fat Pointers]]"
+related:
+  - "[[Monomorphization]]"
+  - "[[Smart Pointers]]"
 tags:
-  - glossary
+  - "glossary"
 ---
 
 # Trait Objects (`dyn Trait` and Dynamic Dispatch)

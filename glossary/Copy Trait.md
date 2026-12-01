@@ -1,8 +1,22 @@
 ---
 aliases: []
+description: "A marker trait signaling that a type's values can be duplicated through an implicit bitwise stack copy (memcpy) without invalidating the source binding."
+type: "glossary-term"
 domain: "Memory Representation, Ownership, and Lifetimes"
+part: 0
+part_title: "Foundational Overview and Systems Transition"
+introduced_in: "[[chapter_0_paradigm_shift|Chapter 0]]"
+chapters:
+  - "[[chapter_0_paradigm_shift|Chapter 0]]"
+  - "[[chapter_1_getting_started_with_rust_development|Chapter 1]]"
+  - "[[chapter_2_demystifying_the_borrow_checker|Chapter 2]]"
+prerequisites:
+  - "[[Move Semantics]]"
+  - "[[Marker Traits]]"
+related:
+  - "[[Clone Trait]]"
 tags:
-  - glossary
+  - "glossary"
 ---
 
 # Copy Trait

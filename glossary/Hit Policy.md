@@ -1,9 +1,21 @@
 ---
 aliases:
   - "hit policies"
+description: "The algorithmic strategy governing how rule evaluation results are aggregated when multiple rules within a DMN decision table match the input conditions."
+type: "glossary-term"
 domain: "Formal Decision Modeling and Grammar Parsing (DMN & FEEL)"
+part: 4
+part_title: "Business Rule Engines & Formal Verification (DMN & FEEL)"
+introduced_in: "[[chapter_12_executing_decision_model_and_notation_dmn_decision_tables|Chapter 12]]"
+chapters:
+  - "[[chapter_12_executing_decision_model_and_notation_dmn_decision_tables|Chapter 12]]"
+prerequisites:
+  - "[[DMN]]"
+related:
+  - "[[Decision Requirements Diagram]]"
+  - "[[FEEL]]"
 tags:
-  - glossary
+  - "glossary"
 ---
 
 # Hit Policy

@@ -3,9 +3,21 @@ aliases:
   - "WebAssembly (WASM) & wasm32-unknown-unknown"
   - "WASM"
   - "wasm32-unknown-unknown"
+description: "A portable, low-level binary instruction format that executes at near-native speed within modern web browsers and sandboxed runtimes."
+type: "glossary-term"
 domain: "User Interfaces, Native Desktop, WebAssembly, and Production Deployment"
+part: 5
+part_title: "Web Frontends & Native Linux Desktop Applications"
+introduced_in: "[[chapter_14_modern_web_frontends_with_rust_and_webassembly|Chapter 14]]"
+chapters:
+  - "[[chapter_14_modern_web_frontends_with_rust_and_webassembly|Chapter 14]]"
+prerequisites:
+  - "[[Target Triples and Static Compilation]]"
+related:
+  - "[[wasm-bindgen]]"
+  - "[[Server-Side Rendering]]"
 tags:
-  - glossary
+  - "glossary"
 ---
 
 # WebAssembly (WASM) & `wasm32-unknown-unknown`

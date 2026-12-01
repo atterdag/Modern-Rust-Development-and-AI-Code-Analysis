@@ -2,9 +2,22 @@
 aliases:
   - "Pinning and Pin<P>"
   - "Pin<P>"
+description: "A wrapper type that prevents the value behind a pointer from being moved in physical memory."
+type: "glossary-term"
 domain: "Concurrency Primitives and Asynchronous Runtime Mechanics"
+part: 2
+part_title: "Codebase Architecture, Multi-Crate Monorepos & Living Documentation"
+introduced_in: "[[chapter_5_concurrency_foundations_and_asynchronous_runtime_mechanics|Chapter 5]]"
+chapters:
+  - "[[chapter_5_concurrency_foundations_and_asynchronous_runtime_mechanics|Chapter 5]]"
+prerequisites:
+  - "[[Move Semantics]]"
+  - "[[Future Trait]]"
+related:
+  - "[[Marker Traits]]"
+  - "[[Poll Enum]]"
 tags:
-  - glossary
+  - "glossary"
 ---
 
 # Pinning and `Pin<P>`

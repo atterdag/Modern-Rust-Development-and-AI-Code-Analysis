@@ -2,9 +2,21 @@
 aliases:
   - "partition key"
   - "partition keys"
+description: "The technique of attaching a deterministic key (e.g., TenantId or DeviceId) to an outgoing event to control its target partition within a topic."
+type: "glossary-term"
 domain: "Event-Driven Streaming and Messaging"
+part: 3
+part_title: "Enterprise Backend Services, Persistence & Event Streaming"
+introduced_in: "[[chapter_10_event-driven_streaming_with_apache_kafka|Chapter 10]]"
+chapters:
+  - "[[chapter_10_event-driven_streaming_with_apache_kafka|Chapter 10]]"
+prerequisites:
+  - "[[Newtype Pattern]]"
+related:
+  - "[[Cooperative-Sticky Rebalance]]"
+  - "[[Producer Idempotence]]"
 tags:
-  - glossary
+  - "glossary"
 ---
 
 # Partition Key Routing

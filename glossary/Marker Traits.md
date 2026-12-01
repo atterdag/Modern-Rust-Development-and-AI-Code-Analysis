@@ -8,9 +8,24 @@ aliases:
   - "Sync"
   - "Unpin"
   - "Sized"
+description: "Auto-traits containing zero method definitions that provide compile-time capability assertions to the compiler."
+type: "glossary-term"
 domain: "Type System, Traits, and Polymorphism"
+part: 2
+part_title: "Codebase Architecture, Multi-Crate Monorepos & Living Documentation"
+introduced_in: "[[chapter_4_cargo_workspaces_multi-crate_monorepos_and_domain_modeling|Chapter 4]]"
+chapters:
+  - "[[chapter_4_cargo_workspaces_multi-crate_monorepos_and_domain_modeling|Chapter 4]]"
+  - "[[chapter_5_concurrency_foundations_and_asynchronous_runtime_mechanics|Chapter 5]]"
+  - "[[chapter_14_modern_web_frontends_with_rust_and_webassembly|Chapter 14]]"
+prerequisites:
+  - "[[Traits]]"
+related:
+  - "[[Copy Trait]]"
+  - "[[Pinning]]"
+  - "[[Dynamically Sized Types and Fat Pointers]]"
 tags:
-  - glossary
+  - "glossary"
 ---
 
 # Marker Traits (`Send`, `Sync`, `Unpin`, `Sized`)

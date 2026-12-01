@@ -5,9 +5,25 @@ aliases:
   - "string slice"
   - "&str"
   - "&[T]"
+description: "Dynamically sized, non-owning views into a contiguous sequence of elements stored in memory. &str represents a borrowed view into valid UTF-8 text; &[T] represents a borrowed view into an array or vector buffer."
+type: "glossary-term"
 domain: "Memory Representation, Ownership, and Lifetimes"
+part: 0
+part_title: "Foundational Overview and Systems Transition"
+introduced_in: "[[chapter_0_paradigm_shift|Chapter 0]]"
+chapters:
+  - "[[chapter_0_paradigm_shift|Chapter 0]]"
+  - "[[chapter_1_getting_started_with_rust_development|Chapter 1]]"
+  - "[[chapter_2_demystifying_the_borrow_checker|Chapter 2]]"
+  - "[[chapter_11_parsing_and_interpreting_the_feel_protocol|Chapter 11]]"
+prerequisites:
+  - "[[Borrowing and References]]"
+related:
+  - "[[Dynamically Sized Types and Fat Pointers]]"
+  - "[[Zero-Copy Architecture]]"
+  - "[[Lifetimes]]"
 tags:
-  - glossary
+  - "glossary"
 ---
 
 # Slices (`&[T]` and `&str`)

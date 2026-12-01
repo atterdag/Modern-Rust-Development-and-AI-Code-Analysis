@@ -3,9 +3,24 @@ aliases:
   - "Question Mark Operator (?)"
   - "? operator"
   - "try operator"
+description: "A monadic syntactic operator placed after expressions returning Result or Option to perform early return on failure."
+type: "glossary-term"
 domain: "Domain Modeling and Idiomatic Design Patterns"
+part: 1
+part_title: "Core Language & Systems Memory Architecture"
+introduced_in: "[[chapter_1_getting_started_with_rust_development|Chapter 1]]"
+chapters:
+  - "[[chapter_1_getting_started_with_rust_development|Chapter 1]]"
+  - "[[chapter_3_traits_generics_and_industrial_error_architecture|Chapter 3]]"
+  - "[[chapter_7_production_rest_api_architecture_with_axum|Chapter 7]]"
+prerequisites:
+  - "[[Option and Result]]"
+related:
+  - "[[Context Enrichment]]"
+  - "[[thiserror]]"
+  - "[[anyhow]]"
 tags:
-  - glossary
+  - "glossary"
 ---
 
 # Question Mark Operator (`?`)

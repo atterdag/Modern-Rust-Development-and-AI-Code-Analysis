@@ -3,9 +3,21 @@ aliases:
   - "Progressive Hydration & Server-Side Rendering (SSR)"
   - "SSR"
   - "progressive hydration"
+description: "An architectural pattern where the server renders fully formed HTML pages upfront, and the client browser downloads WebAssembly binaries to bind reactive event listeners afterward."
+type: "glossary-term"
 domain: "User Interfaces, Native Desktop, WebAssembly, and Production Deployment"
+part: 5
+part_title: "Web Frontends & Native Linux Desktop Applications"
+introduced_in: "[[chapter_14_modern_web_frontends_with_rust_and_webassembly|Chapter 14]]"
+chapters:
+  - "[[chapter_14_modern_web_frontends_with_rust_and_webassembly|Chapter 14]]"
+prerequisites:
+  - "[[WebAssembly]]"
+related:
+  - "[[Fine-Grained Reactivity]]"
+  - "[[Extractor Pattern]]"
 tags:
-  - glossary
+  - "glossary"
 ---
 
 # Progressive Hydration & Server-Side Rendering (SSR)

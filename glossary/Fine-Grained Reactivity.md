@@ -3,9 +3,21 @@ aliases:
   - "Fine-Grained Reactivity and Signals (Leptos)"
   - "fine-grained signals"
   - "Leptos signals"
+description: "A frontend reactive paradigm where UI updates are triggered directly by individual state change nodes (\"Signals\") without diffing an intermediate Virtual DOM."
+type: "glossary-term"
 domain: "User Interfaces, Native Desktop, WebAssembly, and Production Deployment"
+part: 5
+part_title: "Web Frontends & Native Linux Desktop Applications"
+introduced_in: "[[chapter_14_modern_web_frontends_with_rust_and_webassembly|Chapter 14]]"
+chapters:
+  - "[[chapter_14_modern_web_frontends_with_rust_and_webassembly|Chapter 14]]"
+prerequisites:
+  - "[[WebAssembly]]"
+related:
+  - "[[Server-Side Rendering]]"
+  - "[[wasm-bindgen]]"
 tags:
-  - glossary
+  - "glossary"
 ---
 
 # Fine-Grained Reactivity and Signals (Leptos)

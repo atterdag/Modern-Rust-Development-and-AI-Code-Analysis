@@ -2,9 +2,21 @@
 aliases:
   - "BSON (Binary JSON)"
   - "Binary JSON"
+description: "A binary-encoded serialization format used by MongoDB for storing documents and executing remote procedural calls."
+type: "glossary-term"
 domain: "Relational and Document Persistence"
+part: 3
+part_title: "Enterprise Backend Services, Persistence & Event Streaming"
+introduced_in: "[[chapter_9_document_persistence_with_mongodb|Chapter 9]]"
+chapters:
+  - "[[chapter_9_document_persistence_with_mongodb|Chapter 9]]"
+prerequisites:
+  - "[[Algebraic Data Types]]"
+related:
+  - "[[Cursor Streaming]]"
+  - "[[Optimistic Concurrency Control]]"
 tags:
-  - glossary
+  - "glossary"
 ---
 
 # BSON (Binary JSON)

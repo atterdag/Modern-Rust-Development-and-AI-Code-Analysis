@@ -3,9 +3,22 @@ aliases:
   - "Workspace Inheritance (workspace.dependencies and workspace.lints)"
   - "workspace.dependencies"
   - "workspace.lints"
+description: "A Cargo mechanism allowing member crates to inherit dependency versions, metadata, and compiler lint rules directly from the root workspace manifest."
+type: "glossary-term"
 domain: "Compilation, Cargo Toolchain, and Workspaces"
+part: 2
+part_title: "Codebase Architecture, Multi-Crate Monorepos & Living Documentation"
+introduced_in: "[[chapter_4_cargo_workspaces_multi-crate_monorepos_and_domain_modeling|Chapter 4]]"
+chapters:
+  - "[[chapter_4_cargo_workspaces_multi-crate_monorepos_and_domain_modeling|Chapter 4]]"
+  - "[[chapter_6_architectural_introspection_and_living_documentation_from_code|Chapter 6]]"
+prerequisites:
+  - "[[Cargo Workspace]]"
+related:
+  - "[[Clippy]]"
+  - "[[Path Patching]]"
 tags:
-  - glossary
+  - "glossary"
 ---
 
 # Workspace Inheritance (`workspace.dependencies` and `workspace.lints`)

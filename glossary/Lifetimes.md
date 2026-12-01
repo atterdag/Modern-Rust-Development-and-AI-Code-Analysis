@@ -4,9 +4,23 @@ aliases:
   - "lifetime"
   - "lifetime annotation"
   - "lifetime annotations"
+description: "Static parameters declared on structs and functions that name the scope for which referenced data must remain valid. Annotations do not alter how long values live; they inform the compiler's borrow checker of the relational dependencies between inputs and outputs."
+type: "glossary-term"
 domain: "Memory Representation, Ownership, and Lifetimes"
+part: 1
+part_title: "Core Language & Systems Memory Architecture"
+introduced_in: "[[chapter_2_demystifying_the_borrow_checker|Chapter 2]]"
+chapters:
+  - "[[chapter_2_demystifying_the_borrow_checker|Chapter 2]]"
+  - "[[chapter_11_parsing_and_interpreting_the_feel_protocol|Chapter 11]]"
+prerequisites:
+  - "[[Borrowing and References]]"
+related:
+  - "[[Lifetime Elision]]"
+  - "[[Slices]]"
+  - "[[Zero-Copy Architecture]]"
 tags:
-  - glossary
+  - "glossary"
 ---
 
 # Lifetimes and Lifetime Annotations (`'a`)

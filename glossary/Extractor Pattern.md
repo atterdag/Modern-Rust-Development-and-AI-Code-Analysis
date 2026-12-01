@@ -4,9 +4,22 @@ aliases:
   - "extractor"
   - "extractors"
   - "Axum extractor"
+description: "A declarative pattern in the Axum web framework where route handler arguments specify what request data they require (e.g., Path(id), Query(filter), Json(payload), State(ctx))."
+type: "glossary-term"
 domain: "Network Protocols, Clean Architecture, and REST Services"
+part: 3
+part_title: "Enterprise Backend Services, Persistence & Event Streaming"
+introduced_in: "[[chapter_7_production_rest_api_architecture_with_axum|Chapter 7]]"
+chapters:
+  - "[[chapter_7_production_rest_api_architecture_with_axum|Chapter 7]]"
+prerequisites:
+  - "[[Traits]]"
+  - "[[Trait Bounds]]"
+related:
+  - "[[Tower Service and Layer]]"
+  - "[[Hexagonal Architecture]]"
 tags:
-  - glossary
+  - "glossary"
 ---
 
 # Extractor Pattern (Axum)

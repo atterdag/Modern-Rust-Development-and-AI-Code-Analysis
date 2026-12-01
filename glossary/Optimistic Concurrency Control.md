@@ -3,9 +3,20 @@ aliases:
   - "Optimistic Concurrency Control (OCC)"
   - "OCC"
   - "optimistic locking"
+description: "A concurrency control pattern where records are updated only if an internal version number or timestamp has not changed since the record was read."
+type: "glossary-term"
 domain: "Relational and Document Persistence"
+part: 3
+part_title: "Enterprise Backend Services, Persistence & Event Streaming"
+introduced_in: "[[chapter_9_document_persistence_with_mongodb|Chapter 9]]"
+chapters:
+  - "[[chapter_9_document_persistence_with_mongodb|Chapter 9]]"
+prerequisites:
+  - "[[BSON]]"
+related:
+  - "[[Producer Idempotence]]"
 tags:
-  - glossary
+  - "glossary"
 ---
 
 # Optimistic Concurrency Control (OCC)

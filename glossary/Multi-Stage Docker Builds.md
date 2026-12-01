@@ -4,9 +4,21 @@ aliases:
   - "multi-stage build"
   - "multi-stage builds"
   - "cargo-chef"
+description: "An optimization technique for container builds that separates dependency compilation from application code compilation to maximize Docker layer caching."
+type: "glossary-term"
 domain: "User Interfaces, Native Desktop, WebAssembly, and Production Deployment"
+part: 6
+part_title: "Hardened Packaging, Containerization & Production Operations"
+introduced_in: "[[chapter_16_hardened_containers_and_distroless_deployments|Chapter 16]]"
+chapters:
+  - "[[chapter_16_hardened_containers_and_distroless_deployments|Chapter 16]]"
+prerequisites:
+  - "[[Cargo Workspace]]"
+related:
+  - "[[Distroless Container Images]]"
+  - "[[Target Triples and Static Compilation]]"
 tags:
-  - glossary
+  - "glossary"
 ---
 
 # Multi-Stage Docker Builds & `cargo-chef`

@@ -1,9 +1,21 @@
 ---
 aliases:
   - "cursor stream"
+description: "An asynchronous iterator mechanism that fetches large result sets from a database in manageable, streaming network chunks rather than loading entire tables into RAM."
+type: "glossary-term"
 domain: "Relational and Document Persistence"
+part: 3
+part_title: "Enterprise Backend Services, Persistence & Event Streaming"
+introduced_in: "[[chapter_9_document_persistence_with_mongodb|Chapter 9]]"
+chapters:
+  - "[[chapter_9_document_persistence_with_mongodb|Chapter 9]]"
+prerequisites:
+  - "[[Future Trait]]"
+  - "[[BSON]]"
+related:
+  - "[[Bounded vs Unbounded Channels]]"
 tags:
-  - glossary
+  - "glossary"
 ---
 
 # Cursor Streaming

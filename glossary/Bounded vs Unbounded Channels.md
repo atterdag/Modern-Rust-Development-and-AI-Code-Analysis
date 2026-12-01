@@ -7,9 +7,24 @@ aliases:
   - "oneshot"
   - "broadcast channel"
   - "watch channel"
+description: "Message-passing primitives for communicating between concurrent tasks."
+type: "glossary-term"
 domain: "Concurrency Primitives and Asynchronous Runtime Mechanics"
+part: 2
+part_title: "Codebase Architecture, Multi-Crate Monorepos & Living Documentation"
+introduced_in: "[[chapter_5_concurrency_foundations_and_asynchronous_runtime_mechanics|Chapter 5]]"
+chapters:
+  - "[[chapter_5_concurrency_foundations_and_asynchronous_runtime_mechanics|Chapter 5]]"
+  - "[[chapter_10_event-driven_streaming_with_apache_kafka|Chapter 10]]"
+  - "[[chapter_15_native_linux_desktop_gui_applications|Chapter 15]]"
+prerequisites:
+  - "[[Tokio Runtime]]"
+  - "[[Marker Traits]]"
+related:
+  - "[[Cancellation Safety]]"
+  - "[[Dead-Letter Queue]]"
 tags:
-  - glossary
+  - "glossary"
 ---
 
 # Bounded vs Unbounded Channels (`mpsc`, `oneshot`, `watch`, `broadcast`)

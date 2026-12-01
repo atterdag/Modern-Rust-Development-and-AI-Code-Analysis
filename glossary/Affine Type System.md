@@ -2,9 +2,24 @@
 aliases:
   - "affine types"
   - "affine type"
+description: "A substructural type system where every bound variable may be used at most once. In Rust, values possess a single distinct owner, and assigning or passing a value by default transfers ownership (a \"move\"), permanently invalidating the source binding unless the type explicitly implements Copy."
+type: "glossary-term"
 domain: "Memory Representation, Ownership, and Lifetimes"
+part: 0
+part_title: "Foundational Overview and Systems Transition"
+introduced_in: "[[chapter_0_paradigm_shift|Chapter 0]]"
+chapters:
+  - "[[chapter_0_paradigm_shift|Chapter 0]]"
+  - "[[chapter_1_getting_started_with_rust_development|Chapter 1]]"
+  - "[[chapter_2_demystifying_the_borrow_checker|Chapter 2]]"
+prerequisites: []
+related:
+  - "[[Move Semantics]]"
+  - "[[Borrowing and References]]"
+  - "[[Copy Trait]]"
+  - "[[Clone Trait]]"
 tags:
-  - glossary
+  - "glossary"
 ---
 
 # Affine Type System

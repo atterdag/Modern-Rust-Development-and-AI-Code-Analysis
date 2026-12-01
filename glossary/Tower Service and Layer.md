@@ -4,9 +4,22 @@ aliases:
   - "Tower middleware"
   - "Service trait"
   - "Layer trait"
+description: "The foundational abstractions for composable networking clients and servers in the Rust ecosystem."
+type: "glossary-term"
 domain: "Network Protocols, Clean Architecture, and REST Services"
+part: 3
+part_title: "Enterprise Backend Services, Persistence & Event Streaming"
+introduced_in: "[[chapter_7_production_rest_api_architecture_with_axum|Chapter 7]]"
+chapters:
+  - "[[chapter_7_production_rest_api_architecture_with_axum|Chapter 7]]"
+prerequisites:
+  - "[[Traits]]"
+  - "[[Future Trait]]"
+related:
+  - "[[Extractor Pattern]]"
+  - "[[OpenTelemetry]]"
 tags:
-  - glossary
+  - "glossary"
 ---
 
 # Tower `Service` and `Layer`

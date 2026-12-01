@@ -2,9 +2,21 @@
 aliases:
   - "idempotent producer"
   - "enable.idempotence"
+description: "A message broker guarantee that duplicate messages sent due to network retries are written to the cluster's log exactly once without message loss or reordering."
+type: "glossary-term"
 domain: "Event-Driven Streaming and Messaging"
+part: 3
+part_title: "Enterprise Backend Services, Persistence & Event Streaming"
+introduced_in: "[[chapter_10_event-driven_streaming_with_apache_kafka|Chapter 10]]"
+chapters:
+  - "[[chapter_10_event-driven_streaming_with_apache_kafka|Chapter 10]]"
+prerequisites:
+  - "[[Partition Key Routing]]"
+related:
+  - "[[Dead-Letter Queue]]"
+  - "[[Optimistic Concurrency Control]]"
 tags:
-  - glossary
+  - "glossary"
 ---
 
 # Producer Idempotence

@@ -3,9 +3,23 @@ aliases:
   - "Aliasing XOR Mutability Invariant (E0502)"
   - "Aliasing XOR Mutability Invariant"
   - "E0502"
+description: "The fundamental safety rule of Rust’s memory model: any value may have either an arbitrary number of immutable references (&T) or exactly one mutable reference (&mut T) alive within a given lexical or non-lexical lifetime span, but never both simultaneously."
+type: "glossary-term"
 domain: "Memory Representation, Ownership, and Lifetimes"
+part: 1
+part_title: "Core Language & Systems Memory Architecture"
+introduced_in: "[[chapter_2_demystifying_the_borrow_checker|Chapter 2]]"
+chapters:
+  - "[[chapter_2_demystifying_the_borrow_checker|Chapter 2]]"
+  - "[[chapter_5_concurrency_foundations_and_asynchronous_runtime_mechanics|Chapter 5]]"
+prerequisites:
+  - "[[Borrowing and References]]"
+related:
+  - "[[Interior Mutability]]"
+  - "[[Lifetimes]]"
+  - "[[Marker Traits]]"
 tags:
-  - glossary
+  - "glossary"
 ---
 
 # Aliasing XOR Mutability Invariant (`E0502`)

@@ -1,8 +1,22 @@
 ---
 aliases: []
+description: "A trait providing explicit, potentially expensive duplication of an entity through its .clone() method."
+type: "glossary-term"
 domain: "Memory Representation, Ownership, and Lifetimes"
+part: 0
+part_title: "Foundational Overview and Systems Transition"
+introduced_in: "[[chapter_0_paradigm_shift|Chapter 0]]"
+chapters:
+  - "[[chapter_0_paradigm_shift|Chapter 0]]"
+  - "[[chapter_2_demystifying_the_borrow_checker|Chapter 2]]"
+  - "[[chapter_3_traits_generics_and_industrial_error_architecture|Chapter 3]]"
+prerequisites:
+  - "[[Move Semantics]]"
+related:
+  - "[[Copy Trait]]"
+  - "[[Smart Pointers]]"
 tags:
-  - glossary
+  - "glossary"
 ---
 
 # Clone Trait

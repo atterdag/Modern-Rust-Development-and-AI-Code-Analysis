@@ -1,8 +1,19 @@
 ---
 aliases: []
+description: "A compiler toolchain and library facilitating bidirectional, type-safe interoperability between WebAssembly memory and JavaScript/DOM APIs."
+type: "glossary-term"
 domain: "User Interfaces, Native Desktop, WebAssembly, and Production Deployment"
+part: 5
+part_title: "Web Frontends & Native Linux Desktop Applications"
+introduced_in: "[[chapter_14_modern_web_frontends_with_rust_and_webassembly|Chapter 14]]"
+chapters:
+  - "[[chapter_14_modern_web_frontends_with_rust_and_webassembly|Chapter 14]]"
+prerequisites:
+  - "[[WebAssembly]]"
+related:
+  - "[[Fine-Grained Reactivity]]"
 tags:
-  - glossary
+  - "glossary"
 ---
 
 # `wasm-bindgen`
