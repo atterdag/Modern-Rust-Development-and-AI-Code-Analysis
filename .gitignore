@@ -2,3 +2,5 @@
 .vscode/
 .bak
 .tmp
+.trash/
+.claude/
