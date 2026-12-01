@@ -1,3 +1,70 @@
+---
+title: "Chapter 7: Production REST API Architecture with Axum"
+aliases:
+  - "Chapter 7"
+description: "Builds a production HTTP service with Axum using hexagonal (ports and adapters) architecture: extractors, shared state, Tower middleware, typed error responses, tracing and socket-free integration tests."
+type: "chapter"
+chapter: 7
+part: 3
+part_title: "Enterprise Backend Services, Persistence & Event Streaming"
+primary_domain: "REST Microservices"
+reading_order: 9
+previous: "[[chapter_6_architectural_introspection_and_living_documentation_from_code|Chapter 6]]"
+next: "[[chapter_8_relational_persistence_with_postgresql_and_sqlx|Chapter 8]]"
+prerequisites:
+  - "[[chapter_3_traits_generics_and_industrial_error_architecture|Chapter 3]]"
+  - "[[chapter_4_cargo_workspaces_multi-crate_monorepos_and_domain_modeling|Chapter 4]]"
+  - "[[chapter_5_concurrency_foundations_and_asynchronous_runtime_mechanics|Chapter 5]]"
+recommended_prerequisites:
+  - "[[chapter_6_architectural_introspection_and_living_documentation_from_code|Chapter 6]]"
+assumed_knowledge:
+  - "HTTP and REST fundamentals"
+  - "JSON request and response handling"
+learning_objectives:
+  - "Separate transport routing from domain logic with ports and adapters"
+  - "Use Axum extractors and respect single-consumption body rules"
+  - "Inject dependencies through State(Arc<AppState>)"
+  - "Compose Tower middleware for tracing, timeouts and CORS"
+  - "Map typed errors to HTTP responses and test without opening sockets"
+key_concepts:
+  - "[[anyhow]]"
+  - "[[Associated Types]]"
+  - "[[Dynamically Sized Types and Fat Pointers]]"
+  - "[[Extractor Pattern]]"
+  - "[[Future Trait]]"
+  - "[[Hexagonal Architecture]]"
+  - "[[Interior Mutability]]"
+  - "[[Newtype Pattern]]"
+  - "[[OpenTelemetry]]"
+  - "[[Question Mark Operator]]"
+  - "[[Smart Pointers]]"
+  - "[[thiserror]]"
+  - "[[Tokio Runtime]]"
+  - "[[Tower Service and Layer]]"
+  - "[[Trait Bounds]]"
+  - "[[Trait Objects]]"
+  - "[[Traits]]"
+technologies:
+  - "axum"
+  - "tokio"
+  - "tower"
+  - "tower-http"
+  - "tracing"
+  - "OpenTelemetry"
+deliverable: "The telemetry-api REST microservice with health probes, ingestion endpoints and socket-free integration tests using tower::ServiceExt::oneshot."
+artifacts:
+  - "telemetry-api"
+milestone_gate: "Gate 3: Data & Services Mastery (after Chapter 10)"
+learning_tracks:
+  - "Track A: Full Systems Architecture"
+  - "Track B: Backend Infrastructure & Data Engineering"
+external_resources:
+  - "Zero to Production in Rust (Luca Palmieri)"
+tags:
+  - "chapter"
+  - "part-3"
+---
+
 # Chapter 7: Production REST API Architecture with Axum
 
 Modern backend engineering demands web services that combine predictable sub-millisecond latencies, fearless concurrency, and uncompromising memory safety. When engineering microservices in Rust, developers transition away from traditional interpreted MVC frameworks—such as Python's FastAPI or Flask—toward lightweight, composable systems built on asynchronous foundational runtimes. In this architectural tier, the Axum web framework serves as the standard for high-throughput HTTP transport. By pairing Axum with Tokio, Tower, and Tracing, engineers construct modular, hexagonal backends that strictly decouple network serialization from business domain invariants while enforcing contract validation entirely at compile time.

@@ -1,3 +1,57 @@
+---
+title: "Chapter 13: Architectural Compliance and Automated Solution Verification"
+subtitle: "Mapping Formal DMN Rules to Rust Codebases and Runtime Telemetry"
+aliases:
+  - "Chapter 13"
+description: "Closes the loop between architecture rules and code: extracts workspace topology with syn, maps code metadata and runtime telemetry into FEEL contexts, and enforces DMN compliance rules as CI gates."
+type: "chapter"
+chapter: 13
+part: 4
+part_title: "Business Rule Engines & Formal Verification (DMN & FEEL)"
+primary_domain: "Solution Verification"
+reading_order: 15
+previous: "[[chapter_12_executing_decision_model_and_notation_dmn_decision_tables|Chapter 12]]"
+next: "[[chapter_14_modern_web_frontends_with_rust_and_webassembly|Chapter 14]]"
+prerequisites:
+  - "[[chapter_6_architectural_introspection_and_living_documentation_from_code|Chapter 6]]"
+  - "[[chapter_11_parsing_and_interpreting_the_feel_protocol|Chapter 11]]"
+  - "[[chapter_12_executing_decision_model_and_notation_dmn_decision_tables|Chapter 12]]"
+recommended_prerequisites:
+  - "[[chapter_4_cargo_workspaces_multi-crate_monorepos_and_domain_modeling|Chapter 4]]"
+  - "[[chapter_7_production_rest_api_architecture_with_axum|Chapter 7]]"
+assumed_knowledge:
+  - "CI/CD pipeline concepts"
+  - "Layered or hexagonal architecture principles"
+learning_objectives:
+  - "Extract crate dependencies and module topology from source with syn"
+  - "Map static code metadata and runtime telemetry into FEEL contexts"
+  - "Express architectural compliance rules as DMN decision tables"
+  - "Enforce verification gates in CI with custom Cargo subcommands"
+key_concepts:
+  - "[[Abstract Syntax Tree]]"
+  - "[[Cargo Workspace]]"
+  - "[[DMN]]"
+  - "[[FEEL]]"
+  - "[[Hexagonal Architecture]]"
+  - "[[Living Documentation]]"
+technologies:
+  - "syn"
+  - "cargo subcommands"
+  - "feel-engine"
+  - "dmn-engine"
+deliverable: "The arch-verifier utility, auditing module coupling, unsafe usage and error propagation rules during build pipelines."
+artifacts:
+  - "arch-verifier"
+milestone_gate: "Gate 4: Enterprise Systems Mastery (after Chapter 17)"
+learning_tracks:
+  - "Track A: Full Systems Architecture"
+  - "Track C: Formal Verification & Enterprise Governance"
+external_resources: []
+tags:
+  - "chapter"
+  - "part-4"
+---
+
 # Chapter 13: Architectural Compliance and Automated Solution Verification — Mapping Formal DMN Rules to Rust Codebases and Runtime Telemetry
 
 In enterprise systems engineering, maintaining alignment between high-level architectural designs and the physical codebase is a persistent challenge. Architectural guidelines—such as strict hexagonal layering, dependency inversion boundaries, concurrency limits, and operational performance standards—are frequently documented in architectural specifications. Over successive development iterations, however, code drift can erode these boundaries. Developers may introduce direct dependencies between domain services and persistence layers, inadvertently call blocking operations inside asynchronous executors, or breach execution latency budgets under peak load. Traditional continuous integration pipelines rely on disconnected linters and manual pull request reviews, which lack formal semantic models and cannot cross-validate static source structure against dynamic execution behavior.

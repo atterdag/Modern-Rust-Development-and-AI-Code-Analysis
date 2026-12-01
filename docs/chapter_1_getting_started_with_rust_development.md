@@ -1,3 +1,62 @@
+---
+title: "Chapter 1: Getting Started with Rust Development Through an Expanding Example"
+aliases:
+  - "Chapter 1"
+description: "Introduces the Rust toolchain and core syntax by building the log-inspector command-line tool step by step: scalar types, control flow, structs and enums, Result and Option, iterators, tests and Clippy."
+type: "chapter"
+chapter: 1
+part: 1
+part_title: "Core Language & Systems Memory Architecture"
+primary_domain: "Language Basics"
+reading_order: 3
+previous: "[[chapter_0_paradigm_shift|Chapter 0]]"
+next: "[[chapter_2_demystifying_the_borrow_checker|Chapter 2]]"
+prerequisites: []
+recommended_prerequisites:
+  - "[[chapter_0_paradigm_shift|Chapter 0]]"
+assumed_knowledge:
+  - "Programming experience in any language"
+  - "Using a terminal and a code editor"
+learning_objectives:
+  - "Use the cargo, rustc, rustfmt and clippy toolchain loop"
+  - "Apply immutability by default and expression-based control flow"
+  - "Model domain data with structs, enums and exhaustive match"
+  - "Handle absence and failure with Option<T> and Result<T, E>"
+  - "Process collections with iterators and verify behaviour with unit tests"
+key_concepts:
+  - "[[Affine Type System]]"
+  - "[[Algebraic Data Types]]"
+  - "[[Borrowing and References]]"
+  - "[[Clippy]]"
+  - "[[Copy Trait]]"
+  - "[[Option and Result]]"
+  - "[[Pattern Matching]]"
+  - "[[Question Mark Operator]]"
+  - "[[Slices]]"
+  - "[[Tagged Unions]]"
+technologies:
+  - "cargo"
+  - "rustc"
+  - "rustfmt"
+  - "clippy"
+deliverable: "The log-inspector CLI (v1): parses command-line parameters, reads local log lines and categorises log events."
+artifacts:
+  - "log-inspector"
+milestone_gate: "Gate 1: Foundations Mastery (after Chapter 3)"
+learning_tracks:
+  - "Track A: Full Systems Architecture"
+  - "Track B: Backend Infrastructure & Data Engineering"
+  - "Track C: Formal Verification & Enterprise Governance"
+external_resources:
+  - "The Rust Programming Language (\"The Book\")"
+  - "Google Comprehensive Rust"
+  - "Rustlings & 100 Exercises to Learn Rust"
+  - "Rust for Python Programmers (Microsoft)"
+tags:
+  - "chapter"
+  - "part-1"
+---
+
 # Chapter 1: Getting Started with Rust Development Through an Expanding Example
 
 Learning systems programming in Rust requires a fundamental re-anchoring of an engineer's mental model. In dynamic, interpreted environments like Python, Perl, and JavaScript, software execution relies heavily on implicit runtime behaviors: dynamic type resolution, automatic garbage collection, invisible exception propagation, and silent heap allocations. These runtime abstractions accelerate initial prototyping, but they obscure the underlying physical realities of memory layout, stack management, and CPU cache performance. Rust eliminates these hidden runtime costs by shifting verification to compile time. Through a strict type system and compile-time ownership semantics, Rust delivers the raw execution speed and predictable resource utilization of C and C++ while guaranteeing memory safety and concurrency freedom without a garbage collector.

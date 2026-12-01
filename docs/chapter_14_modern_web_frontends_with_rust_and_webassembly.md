@@ -1,3 +1,61 @@
+---
+title: "Chapter 14: Modern Web Frontends with Rust and WebAssembly"
+subtitle: "Full-Stack Reactive Architecture, Universal Type Sharing, and High-Performance Client Applications"
+aliases:
+  - "Chapter 14"
+description: "Brings Rust to the browser with WebAssembly and Leptos: JavaScript interop via wasm-bindgen, fine-grained reactivity, domain crates and feel-engine shared with the backend, server-side rendering with Axum and binary size optimization."
+type: "chapter"
+chapter: 14
+part: 5
+part_title: "Web Frontends & Native Linux Desktop Applications"
+primary_domain: "WebAssembly (WASM)"
+reading_order: 16
+previous: "[[chapter_13_architectural_compliance_and_automated_solution_verification|Chapter 13]]"
+next: "[[chapter_15_native_linux_desktop_gui_applications|Chapter 15]]"
+prerequisites:
+  - "[[chapter_4_cargo_workspaces_multi-crate_monorepos_and_domain_modeling|Chapter 4]]"
+  - "[[chapter_5_concurrency_foundations_and_asynchronous_runtime_mechanics|Chapter 5]]"
+  - "[[chapter_7_production_rest_api_architecture_with_axum|Chapter 7]]"
+  - "[[chapter_11_parsing_and_interpreting_the_feel_protocol|Chapter 11]]"
+recommended_prerequisites:
+  - "[[chapter_8_relational_persistence_with_postgresql_and_sqlx|Chapter 8]]"
+  - "[[chapter_9_document_persistence_with_mongodb|Chapter 9]]"
+  - "[[chapter_12_executing_decision_model_and_notation_dmn_decision_tables|Chapter 12]]"
+assumed_knowledge:
+  - "HTML, CSS and DOM fundamentals"
+  - "Basic JavaScript and browser developer tools"
+learning_objectives:
+  - "Explain WebAssembly linear memory and JavaScript marshaling with wasm-bindgen and web-sys"
+  - "Build fine-grained reactive UIs with Leptos signals, memos and effects"
+  - "Share domain models and feel-engine between server and browser"
+  - "Combine server-side rendering and hydration with Axum"
+  - "Shrink WebAssembly binaries with wasm-opt"
+key_concepts:
+  - "[[Fine-Grained Reactivity]]"
+  - "[[Marker Traits]]"
+  - "[[Server-Side Rendering]]"
+  - "[[wasm-bindgen]]"
+  - "[[WebAssembly]]"
+technologies:
+  - "Leptos"
+  - "wasm-bindgen"
+  - "web-sys"
+  - "Trunk"
+  - "wasm-opt"
+  - "axum"
+deliverable: "The telemetry-web browser application with live metric dashboards and real-time rule simulation."
+artifacts:
+  - "telemetry-web"
+milestone_gate: "Gate 4: Enterprise Systems Mastery (after Chapter 17)"
+learning_tracks:
+  - "Track A: Full Systems Architecture"
+external_resources:
+  - "Slint / Leptos official documentation"
+tags:
+  - "chapter"
+  - "part-5"
+---
+
 # Chapter 14: Modern Web Frontends with Rust and WebAssembly — Full-Stack Reactive Architecture, Universal Type Sharing, and High-Performance Client Applications
 
 Systems engineering architectures increasingly demand unified end-to-end type safety. In traditional enterprise application stacks, a profound linguistic and architectural fissure separates the backend from the presentation tier. Server-side microservices written in systems languages must serialize domain objects into loosely typed JSON payloads, transmitting them across HTTP boundaries to browser applications constructed in JavaScript or TypeScript. In those client environments, domain invariants must be maintained through duplicate validation logic, manual type synchronization scripts, and fragile schema translation layers. When domain rules, business policies, or validation algorithms evolve on the server, frontend clients frequently drift out of compliance, introducing latent bugs and invalid operational states.

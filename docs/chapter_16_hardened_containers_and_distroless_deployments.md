@@ -1,3 +1,60 @@
+---
+title: "Chapter 16: Hardened Containers and Distroless Deployments"
+subtitle: "Multi-Stage Builds, Musl Static Linking, and Zero-CVE OCI Packaging for Rust Microservices"
+aliases:
+  - "Chapter 16"
+description: "Packages Rust microservices into minimal, hardened OCI images: musl static linking, cargo-chef layer caching, Distroless and scratch bases, PID 1 signal handling and Kubernetes restricted security contexts."
+type: "chapter"
+chapter: 16
+part: 6
+part_title: "Hardened Packaging, Containerization & Production Operations"
+primary_domain: "Hardened Containers"
+reading_order: 18
+previous: "[[chapter_15_native_linux_desktop_gui_applications|Chapter 15]]"
+next: "[[chapter_17_standalone_linux_binaries_native_gui_distribution_and_production_operations|Chapter 17]]"
+prerequisites:
+  - "[[chapter_7_production_rest_api_architecture_with_axum|Chapter 7]]"
+recommended_prerequisites:
+  - "[[chapter_6_architectural_introspection_and_living_documentation_from_code|Chapter 6]]"
+  - "[[chapter_8_relational_persistence_with_postgresql_and_sqlx|Chapter 8]]"
+assumed_knowledge:
+  - "Docker and OCI image basics"
+  - "Kubernetes fundamentals (pods, deployments, security contexts)"
+learning_objectives:
+  - "Cache dependency builds in multi-stage Dockerfiles with cargo-chef"
+  - "Compile fully static binaries for x86_64-unknown-linux-musl and choose a memory allocator"
+  - "Deploy on Distroless and scratch base images"
+  - "Handle PID 1 duties: signal propagation, zombie reaping and graceful shutdown"
+  - "Harden workloads to the Kubernetes Restricted Pod Security Standard"
+key_concepts:
+  - "[[Distroless Container Images]]"
+  - "[[Multi-Stage Docker Builds]]"
+  - "[[PID 1 and Zombie Reaping]]"
+  - "[[Software Bill of Materials]]"
+  - "[[SQLx Offline Mode]]"
+  - "[[Target Triples and Static Compilation]]"
+technologies:
+  - "Docker"
+  - "cargo-chef"
+  - "musl"
+  - "jemalloc"
+  - "mimalloc"
+  - "Distroless"
+  - "Kubernetes"
+deliverable: "An automated container pipeline producing sub-20 MB, non-root, zero-CVE OCI images with Kubernetes deployment and network policy manifests."
+artifacts:
+  - "telemetry-api container image"
+milestone_gate: "Gate 4: Enterprise Systems Mastery (after Chapter 17)"
+learning_tracks:
+  - "Track A: Full Systems Architecture"
+  - "Track B: Backend Infrastructure & Data Engineering"
+external_resources:
+  - "Zero to Production in Rust (Luca Palmieri)"
+tags:
+  - "chapter"
+  - "part-6"
+---
+
 # Chapter 16: Hardened Containers and Distroless Deployments — Multi-Stage Builds, Musl Static Linking, and Zero-CVE OCI Packaging for Rust Microservices
 
 The transition from interpreted dynamic languages like Python or Perl to compiled Rust systems fundamentally alters the operational economics of containerization. In traditional scripting environments, an Open Container Initiative (OCI) image must bundle a complete runtime userland: the Python or Perl interpreter, dynamically linked C extensions, system package managers (`apt`, `apk`), development headers, build utilities, and a POSIX shell (`/bin/sh` or `/bin/bash`). This sprawling dependency footprint results in image payloads exceeding hundreds of megabytes, long cold-start pull times, and an extensive attack surface riddled with Common Vulnerabilities and Exposures (CVEs) across operating system libraries completely unrelated to application logic.

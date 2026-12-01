@@ -1,3 +1,43 @@
+---
+title: "Foreword: The Rust Imperative in the Era of AI-Generated Software"
+aliases:
+  - "Foreword"
+description: "Argues why Rust's compile-time guarantees make it the right language for an era of AI-generated code, and outlines the spiral curriculum that follows."
+type: "foreword"
+part: 0
+part_title: "Foundational Overview and Systems Transition"
+primary_domain: "AI Code Analysis"
+reading_order: 1
+previous: "[[INDEX|Rust Learning Path Primer]]"
+next: "[[chapter_0_paradigm_shift|Chapter 0]]"
+prerequisites: []
+recommended_prerequisites: []
+assumed_knowledge:
+  - "Professional software engineering experience"
+  - "Exposure to AI-assisted coding tools is helpful"
+learning_objectives:
+  - "Explain why deterministic compiler feedback suits AI-assisted code generation"
+  - "Contrast compile-time rejection with runtime failures in dynamically typed languages"
+  - "Treat static verification as an architectural contract"
+  - "Understand the spiral structure of the curriculum"
+key_concepts:
+  - "[[Affine Type System]]"
+  - "[[Move Semantics]]"
+  - "[[Lifetimes]]"
+  - "[[Option and Result]]"
+  - "[[thiserror]]"
+  - "[[anyhow]]"
+technologies:
+  - "Rust"
+  - "rustc"
+deliverable: "A comparative analysis of AI-assisted code generation across dynamically typed and memory-safe compiled languages."
+learning_tracks:
+  - "Track A: Full Systems Architecture"
+tags:
+  - "foreword"
+  - "part-0"
+---
+
 # Foreword: The Rust Imperative in the Era of AI-Generated Software
 
 ## 1. The "Why": Memory Safety, Compile-Time Safety, and AI-Generated Code

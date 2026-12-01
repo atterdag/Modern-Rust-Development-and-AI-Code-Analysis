@@ -1,3 +1,58 @@
+---
+title: "Chapter 15: Native Linux Desktop GUI Applications"
+subtitle: "Event Loops, Hardware Acceleration, and Asynchronous State Synchronization in Rust"
+aliases:
+  - "Chapter 15"
+description: "Builds a native Linux desktop console with Slint: retained-mode UI on Wayland and X11, bridging the GUI event loop with Tokio through channels, embedded FEEL and DMN evaluation, desktop integration and headless testing."
+type: "chapter"
+chapter: 15
+part: 5
+part_title: "Web Frontends & Native Linux Desktop Applications"
+primary_domain: "Linux Desktop GUIs"
+reading_order: 17
+previous: "[[chapter_14_modern_web_frontends_with_rust_and_webassembly|Chapter 14]]"
+next: "[[chapter_16_hardened_containers_and_distroless_deployments|Chapter 16]]"
+prerequisites:
+  - "[[chapter_5_concurrency_foundations_and_asynchronous_runtime_mechanics|Chapter 5]]"
+  - "[[chapter_11_parsing_and_interpreting_the_feel_protocol|Chapter 11]]"
+  - "[[chapter_12_executing_decision_model_and_notation_dmn_decision_tables|Chapter 12]]"
+recommended_prerequisites:
+  - "[[chapter_14_modern_web_frontends_with_rust_and_webassembly|Chapter 14]]"
+assumed_knowledge:
+  - "Linux desktop fundamentals (display servers, desktop sessions)"
+  - "Event-driven GUI programming concepts are helpful"
+learning_objectives:
+  - "Compare retained-mode and immediate-mode GUI architectures"
+  - "Render through Wayland compositors and X11 display servers"
+  - "Bridge a synchronous GUI event loop with a background Tokio runtime using bounded channels"
+  - "Embed FEEL and DMN evaluation in desktop state models"
+  - "Integrate with D-Bus notifications and XDG directories and test headlessly in CI"
+key_concepts:
+  - "[[Bounded vs Unbounded Channels]]"
+  - "[[Hardware Acceleration vs Software Fallback]]"
+  - "[[Retained-Mode vs Immediate-Mode GUI]]"
+  - "[[Trait Objects]]"
+  - "[[Wayland vs X11]]"
+technologies:
+  - "Slint"
+  - "tokio"
+  - "crossbeam-channel"
+  - "D-Bus"
+  - "Wayland"
+  - "X11"
+deliverable: "The telemetry-desktop native Linux console, providing hardware-accelerated telemetry inspection and compliance verification."
+artifacts:
+  - "telemetry-desktop"
+milestone_gate: "Gate 4: Enterprise Systems Mastery (after Chapter 17)"
+learning_tracks:
+  - "Track A: Full Systems Architecture"
+external_resources:
+  - "Slint / Leptos official documentation"
+tags:
+  - "chapter"
+  - "part-5"
+---
+
 # Chapter 15: Native Linux Desktop GUI Applications — Event Loops, Hardware Acceleration, and Asynchronous State Synchronization in Rust
 
 Developing graphical user interfaces in systems languages has historically presented significant engineering friction. In dynamic scripting environments such as Python or Perl, desktop user interfaces typically rely on heavyweight runtime interpreters bound to C or C++ toolkits like Qt or GTK, incurring garbage collection pauses, substantial memory footprints, and fragile cross-thread synchronization. Conversely, traditional C++ GUI development exposes engineers to manual pointer tracking, undefined behavior in event callbacks, and silent data races between background threads and the windowing event loop.

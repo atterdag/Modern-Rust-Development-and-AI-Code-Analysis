@@ -1,3 +1,58 @@
+---
+title: "Chapter 11: Parsing and Interpreting the FEEL Protocol"
+subtitle: "Grammar Engineering, Zero-Copy ASTs, and Parser Combinators in Rust"
+aliases:
+  - "Chapter 11"
+description: "Builds an embeddable interpreter for FEEL, the DMN expression language: nom parser combinators, a zero-copy AST over borrowed slices, exact decimal arithmetic and three-valued logic."
+type: "chapter"
+chapter: 11
+part: 4
+part_title: "Business Rule Engines & Formal Verification (DMN & FEEL)"
+primary_domain: "Grammar Parsing"
+reading_order: 13
+previous: "[[chapter_10_event-driven_streaming_with_apache_kafka|Chapter 10]]"
+next: "[[chapter_12_executing_decision_model_and_notation_dmn_decision_tables|Chapter 12]]"
+prerequisites:
+  - "[[chapter_2_demystifying_the_borrow_checker|Chapter 2]]"
+  - "[[chapter_3_traits_generics_and_industrial_error_architecture|Chapter 3]]"
+  - "[[chapter_4_cargo_workspaces_multi-crate_monorepos_and_domain_modeling|Chapter 4]]"
+recommended_prerequisites:
+  - "[[chapter_1_getting_started_with_rust_development|Chapter 1]]"
+assumed_knowledge:
+  - "Basic grammar and parsing concepts (tokens, expressions, precedence) are helpful"
+learning_objectives:
+  - "Parse a grammar with nom parser combinators"
+  - "Design a zero-copy AST with tagged unions and borrowed string slices"
+  - "Perform exact threshold arithmetic with rust_decimal"
+  - "Evaluate three-valued boolean logic (true, false, null) in scoped contexts"
+key_concepts:
+  - "[[FEEL]]"
+  - "[[Lifetimes]]"
+  - "[[Monomorphization]]"
+  - "[[Parser Combinators]]"
+  - "[[Slices]]"
+  - "[[Tagged Unions]]"
+  - "[[thiserror]]"
+  - "[[Three-Valued Logic]]"
+  - "[[Zero-Copy Architecture]]"
+technologies:
+  - "nom"
+  - "rust_decimal"
+  - "thiserror"
+deliverable: "The standalone feel-engine crate, evaluating comparison, interval and arithmetic expressions against dynamic telemetry inputs."
+artifacts:
+  - "feel-engine"
+milestone_gate: "Gate 4: Enterprise Systems Mastery (after Chapter 17)"
+learning_tracks:
+  - "Track A: Full Systems Architecture"
+  - "Track C: Formal Verification & Enterprise Governance"
+external_resources:
+  - "Rust for Rustaceans (Jon Gjengset)"
+tags:
+  - "chapter"
+  - "part-4"
+---
+
 # Chapter 11: Parsing and Interpreting the FEEL Protocol — Grammar Engineering, Zero-Copy ASTs, and Parser Combinators in Rust
 
 Modern distributed applications increasingly decouple business rules, compliance policies, and operational controls from application source code. The Object Management Group (OMG) standardized Decision Model and Notation (DMN) precisely to formalize this separation. At the mathematical and semantic heart of DMN lies FEEL: the Friendly Enough Expression Language. FEEL provides a side-effect-free, strongly typed, and human-readable syntax specifically designed to evaluate complex decision tables, business constraints, and analytical predicates.

@@ -1,3 +1,58 @@
+---
+title: "Chapter 8: Relational Persistence with PostgreSQL and SQLx"
+subtitle: "Compile-Time Verification and Zero-ORM Data Architecture"
+aliases:
+  - "Chapter 8"
+description: "Implements the relational persistence adapter with SQLx and PostgreSQL: compile-time checked queries, offline query metadata, connection pooling, RAII transactions, migrations and container-based integration tests."
+type: "chapter"
+chapter: 8
+part: 3
+part_title: "Enterprise Backend Services, Persistence & Event Streaming"
+primary_domain: "Relational Databases"
+reading_order: 10
+previous: "[[chapter_7_production_rest_api_architecture_with_axum|Chapter 7]]"
+next: "[[chapter_9_document_persistence_with_mongodb|Chapter 9]]"
+prerequisites:
+  - "[[chapter_5_concurrency_foundations_and_asynchronous_runtime_mechanics|Chapter 5]]"
+  - "[[chapter_7_production_rest_api_architecture_with_axum|Chapter 7]]"
+recommended_prerequisites:
+  - "[[chapter_4_cargo_workspaces_multi-crate_monorepos_and_domain_modeling|Chapter 4]]"
+assumed_knowledge:
+  - "SQL and relational schema design"
+  - "Basic PostgreSQL usage"
+learning_objectives:
+  - "Verify queries against the schema at compile time with sqlx::query!"
+  - "Use offline query metadata for reproducible CI builds"
+  - "Tune asynchronous connection pools"
+  - "Rely on RAII rollback for transactional consistency"
+  - "Run embedded migrations and test against ephemeral PostgreSQL containers"
+key_concepts:
+  - "[[Compile-Time SQL Verification]]"
+  - "[[Context Enrichment]]"
+  - "[[Hexagonal Architecture]]"
+  - "[[Newtype Pattern]]"
+  - "[[RAII and Drop]]"
+  - "[[SQLx Offline Mode]]"
+  - "[[Traits]]"
+  - "[[Type-State Pattern]]"
+technologies:
+  - "sqlx"
+  - "PostgreSQL"
+  - "testcontainers-rs"
+deliverable: "The PostgresTelemetryRepository implementing the domain repository port, tested against ephemeral PostgreSQL containers."
+artifacts:
+  - "PostgresTelemetryRepository"
+milestone_gate: "Gate 3: Data & Services Mastery (after Chapter 10)"
+learning_tracks:
+  - "Track A: Full Systems Architecture"
+  - "Track B: Backend Infrastructure & Data Engineering"
+external_resources:
+  - "Zero to Production in Rust (Luca Palmieri)"
+tags:
+  - "chapter"
+  - "part-3"
+---
+
 # Chapter 8: Relational Persistence with PostgreSQL and SQLx — Compile-Time Verification and Zero-ORM Data Architecture
 
 Relational database persistence in enterprise microservices represents a critical architectural crossroad. Dynamic environments typically delegate persistence to Object-Relational Mappers (ORMs) such as Python’s SQLAlchemy, Django ORM, or Perl’s DBIx::Class. While ORMs accelerate early prototyping by synthesizing SQL queries through dynamic object wrappers and reflection, they introduce systemic liabilities in high-throughput systems: runtime impedance mismatch, unpredictable N+1 query cascades, opaque query generation, and schema drift that only surfaces under production load.

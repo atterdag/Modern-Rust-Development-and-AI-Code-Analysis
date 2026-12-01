@@ -1,3 +1,53 @@
+---
+title: "Chapter 12: Executing Decision Model and Notation (DMN) Decision Tables"
+subtitle: "XML Schema Ingestion, Hit Policy Algorithms, and Decision Requirements Graphs in Rust"
+aliases:
+  - "Chapter 12"
+description: "Extends feel-engine into a DMN decision engine: streaming XML ingestion, single-hit and multi-hit policies, and evaluation of decision requirements graphs by topological sorting."
+type: "chapter"
+chapter: 12
+part: 4
+part_title: "Business Rule Engines & Formal Verification (DMN & FEEL)"
+primary_domain: "Decision Tables"
+reading_order: 14
+previous: "[[chapter_11_parsing_and_interpreting_the_feel_protocol|Chapter 11]]"
+next: "[[chapter_13_architectural_compliance_and_automated_solution_verification|Chapter 13]]"
+prerequisites:
+  - "[[chapter_11_parsing_and_interpreting_the_feel_protocol|Chapter 11]]"
+recommended_prerequisites:
+  - "[[chapter_5_concurrency_foundations_and_asynchronous_runtime_mechanics|Chapter 5]]"
+assumed_knowledge:
+  - "XML basics"
+  - "Business rules or decision table concepts are helpful"
+learning_objectives:
+  - "Ingest DMN 1.3/1.4 XML with streaming quick-xml parsing"
+  - "Implement single-hit (Unique, First, Priority) and multi-hit (Collect, Rule Order) hit policies"
+  - "Evaluate decision requirements graphs with topological sorting and cycle detection"
+  - "Run independent decision branches in parallel Tokio tasks"
+key_concepts:
+  - "[[Decision Requirements Diagram]]"
+  - "[[DMN]]"
+  - "[[FEEL]]"
+  - "[[Hit Policy]]"
+  - "[[Pattern Matching]]"
+  - "[[Three-Valued Logic]]"
+technologies:
+  - "quick-xml"
+  - "tokio"
+  - "OMG DMN 1.3/1.4"
+deliverable: "The dmn-engine crate, orchestrating multi-decision rule graphs and evaluating business logic against telemetry streams."
+artifacts:
+  - "dmn-engine"
+milestone_gate: "Gate 4: Enterprise Systems Mastery (after Chapter 17)"
+learning_tracks:
+  - "Track A: Full Systems Architecture"
+  - "Track C: Formal Verification & Enterprise Governance"
+external_resources: []
+tags:
+  - "chapter"
+  - "part-4"
+---
+
 # Chapter 12: Executing Decision Model and Notation (DMN) Decision Tables — XML Schema Ingestion, Hit Policy Algorithms, and Decision Requirements Graphs in Rust
 
 Modern mission-critical systems require clear separation between declarative business policies and low-level execution logic. When regulatory constraints, dynamic routing thresholds, compliance verification policies, or complex pricing rules are hardcoded directly into application code, any policy adjustment requires a full compile, test, and continuous deployment cycle. Furthermore, software engineers and non-technical domain experts (compliance auditors, risk officers, and enterprise architects) frequently struggle to reconcile architectural code with written functional specifications.

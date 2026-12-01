@@ -1,3 +1,61 @@
+---
+title: "Chapter 2: Demystifying the Borrow Checker"
+subtitle: "Ownership, Moves, and Zero-Copy Borrowing"
+aliases:
+  - "Chapter 2"
+description: "Explains Rust's ownership model and borrow checker: move semantics, shared and exclusive borrows, RAII and Drop, and explicit lifetimes, then refactors log-inspector into a zero-copy parser over borrowed slices."
+type: "chapter"
+chapter: 2
+part: 1
+part_title: "Core Language & Systems Memory Architecture"
+primary_domain: "Memory & Borrowing"
+reading_order: 4
+previous: "[[chapter_1_getting_started_with_rust_development|Chapter 1]]"
+next: "[[chapter_3_traits_generics_and_industrial_error_architecture|Chapter 3]]"
+prerequisites:
+  - "[[chapter_1_getting_started_with_rust_development|Chapter 1]]"
+recommended_prerequisites:
+  - "[[chapter_0_paradigm_shift|Chapter 0]]"
+assumed_knowledge:
+  - "Basic understanding of pointers and memory allocation is helpful"
+learning_objectives:
+  - "Explain move semantics and resolve use-after-move errors (E0382)"
+  - "Apply the aliasing XOR mutability rule for &T and &mut T (E0502)"
+  - "Use RAII and the Drop trait for deterministic resource cleanup"
+  - "Annotate lifetimes ('a) to build zero-copy structures over borrowed slices"
+key_concepts:
+  - "[[Affine Type System]]"
+  - "[[Aliasing XOR Mutability]]"
+  - "[[Borrowing and References]]"
+  - "[[Clone Trait]]"
+  - "[[Copy Trait]]"
+  - "[[Lifetime Elision]]"
+  - "[[Lifetimes]]"
+  - "[[Move Semantics]]"
+  - "[[RAII and Drop]]"
+  - "[[Slices]]"
+  - "[[Smart Pointers]]"
+  - "[[Zero-Copy Architecture]]"
+technologies:
+  - "rustc"
+  - "cargo"
+deliverable: "Zero-copy log-inspector (v2): refactored from owned String allocations to borrowed &str slices."
+artifacts:
+  - "log-inspector"
+milestone_gate: "Gate 1: Foundations Mastery (after Chapter 3)"
+learning_tracks:
+  - "Track A: Full Systems Architecture"
+  - "Track B: Backend Infrastructure & Data Engineering"
+external_resources:
+  - "The Rust Programming Language (\"The Book\")"
+  - "Brown Interactive Visualized Rust Book"
+  - "Google Comprehensive Rust"
+  - "Rustlings & 100 Exercises to Learn Rust"
+tags:
+  - "chapter"
+  - "part-1"
+---
+
 # Chapter 2: Demystifying the Borrow Checker — Ownership, Moves, and Zero-Copy Borrowing
 
 In Chapter 1, we introduced the fundamental syntax of Rust, structured error handling through the `Result` and `Option` enums, and built a foundational command-line log monitoring utility named `log-inspector`. While that utility successfully parsed input lines and aggregated error levels, every log entry was represented as an owned `String`, and entire records were passed directly across function boundaries.

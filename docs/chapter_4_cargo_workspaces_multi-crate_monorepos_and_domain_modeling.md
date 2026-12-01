@@ -1,3 +1,63 @@
+---
+title: "Chapter 4: Cargo Workspaces, Multi-Crate Monorepos, and Domain Modeling"
+aliases:
+  - "Chapter 4"
+description: "Scales the single binary into a multi-crate Cargo workspace with shared dependencies, lints and patching, and applies domain-driven design with the Newtype and Type-State patterns."
+type: "chapter"
+chapter: 4
+part: 2
+part_title: "Codebase Architecture, Multi-Crate Monorepos & Living Documentation"
+primary_domain: "Monorepo Architecture"
+reading_order: 6
+previous: "[[chapter_3_traits_generics_and_industrial_error_architecture|Chapter 3]]"
+next: "[[chapter_5_concurrency_foundations_and_asynchronous_runtime_mechanics|Chapter 5]]"
+prerequisites:
+  - "[[chapter_3_traits_generics_and_industrial_error_architecture|Chapter 3]]"
+recommended_prerequisites:
+  - "[[chapter_2_demystifying_the_borrow_checker|Chapter 2]]"
+assumed_knowledge:
+  - "Basic domain-driven design vocabulary is helpful"
+learning_objectives:
+  - "Structure a Cargo workspace with a root manifest, shared dependencies and lint configuration"
+  - "Integrate external repositories with path dependencies and [patch] overrides"
+  - "Eliminate primitive obsession with the Newtype pattern"
+  - "Encode legal state transitions at compile time with the Type-State pattern"
+  - "Enforce layer boundaries between crates"
+key_concepts:
+  - "[[Algebraic Data Types]]"
+  - "[[Cargo Workspace]]"
+  - "[[Marker Traits]]"
+  - "[[Move Semantics]]"
+  - "[[Newtype Pattern]]"
+  - "[[Orphan Rule]]"
+  - "[[Path Patching]]"
+  - "[[Tagged Unions]]"
+  - "[[Type-State Pattern]]"
+  - "[[Workspace Inheritance]]"
+technologies:
+  - "cargo"
+  - "Cargo workspaces"
+deliverable: "The telemetry-suite Cargo workspace, partitioned into telemetry-core, telemetry-domain, telemetry-infra and telemetry-app."
+artifacts:
+  - "telemetry-suite"
+  - "telemetry-core"
+  - "telemetry-domain"
+  - "telemetry-infra"
+  - "telemetry-app"
+milestone_gate: "Gate 2: Architecture Mastery (after Chapter 6)"
+learning_tracks:
+  - "Track A: Full Systems Architecture"
+  - "Track B: Backend Infrastructure & Data Engineering"
+  - "Track C: Formal Verification & Enterprise Governance"
+external_resources:
+  - "Rust for Python Programmers (Microsoft)"
+  - "Rust for Rustaceans (Jon Gjengset)"
+  - "Effective Rust (David Drysdale)"
+tags:
+  - "chapter"
+  - "part-2"
+---
+
 # Chapter 4: Cargo Workspaces, Multi-Crate Monorepos, and Domain Modeling
 
 Systems software that outgrows the boundaries of a single binary faces structural friction. In dynamic scripting environments such as Python or Perl, scaling an application typically involves creating nested directory packages, dropping package indicator files into subdirectories, and relying on runtime path resolution to stitch components together. This dynamic modularity defers dependency conflicts, circular imports, and missing symbols to runtime execution. In contrast, Rust approaches modular systems engineering through deterministic, compile-time boundaries known as **Cargo Workspaces** and **Crates**.

@@ -1,3 +1,60 @@
+---
+title: "Chapter 17: Standalone Linux Binaries, Native GUI Distribution, and Production Operations"
+subtitle: "Desktop Packaging, Dynamic Linker Invariants, and Resilient Observability in Rust"
+aliases:
+  - "Chapter 17"
+description: "Distributes the desktop console across Linux distributions (Flatpak, AppImage, .deb) with glibc ABI awareness and GPU fallback, and operates the backend with OpenTelemetry, Prometheus, deep health probes and an end-to-end verification suite."
+type: "chapter"
+chapter: 17
+part: 6
+part_title: "Hardened Packaging, Containerization & Production Operations"
+primary_domain: "Desktop Packaging & Ops"
+reading_order: 19
+previous: "[[chapter_16_hardened_containers_and_distroless_deployments|Chapter 16]]"
+prerequisites:
+  - "[[chapter_15_native_linux_desktop_gui_applications|Chapter 15]]"
+  - "[[chapter_16_hardened_containers_and_distroless_deployments|Chapter 16]]"
+recommended_prerequisites:
+  - "[[chapter_7_production_rest_api_architecture_with_axum|Chapter 7]]"
+  - "[[chapter_8_relational_persistence_with_postgresql_and_sqlx|Chapter 8]]"
+  - "[[chapter_9_document_persistence_with_mongodb|Chapter 9]]"
+  - "[[chapter_10_event-driven_streaming_with_apache_kafka|Chapter 10]]"
+assumed_knowledge:
+  - "Linux packaging and dynamic linking basics"
+  - "Observability concepts (traces, metrics, logs)"
+learning_objectives:
+  - "Explain glibc ABI compatibility and dynamic linker behaviour"
+  - "Package desktop binaries as Flatpak, AppImage and Debian packages"
+  - "Load libraries at runtime with libloading for software rendering fallback"
+  - "Instrument services with OpenTelemetry tracing and Prometheus metrics"
+  - "Build deep health probes, circuit breakers and full-system integration tests"
+key_concepts:
+  - "[[Flatpak and AppImage]]"
+  - "[[Hardware Acceleration vs Software Fallback]]"
+  - "[[OpenTelemetry]]"
+  - "[[Target Triples and Static Compilation]]"
+  - "[[Wayland vs X11]]"
+technologies:
+  - "Flatpak"
+  - "AppImage"
+  - "Debian packages"
+  - "libloading"
+  - "OpenTelemetry"
+  - "Prometheus"
+  - "testcontainers-rs"
+deliverable: "Distribution-ready desktop packages and an end-to-end production verification suite covering databases, Kafka, APIs and GUI components."
+artifacts:
+  - "telemetry-desktop packages"
+milestone_gate: "Gate 4: Enterprise Systems Mastery (after Chapter 17)"
+learning_tracks:
+  - "Track A: Full Systems Architecture"
+  - "Track B: Backend Infrastructure & Data Engineering"
+external_resources: []
+tags:
+  - "chapter"
+  - "part-6"
+---
+
 # Chapter 17: Standalone Linux Binaries, Native GUI Distribution, and Production Operations — Desktop Packaging, Dynamic Linker Invariants, and Resilient Observability in Rust
 
 Distributing compiled Rust applications across diverse Linux ecosystems introduces a stark divergence between backend server microservices and workstation desktop applications. In Chapter 16, backend microservices achieved zero-dependency isolation by targeting static Musl libc runtimes deployed inside minimal Distroless container images. However, when distributing graphical user interfaces—such as the Slint telemetry and compliance console authored in Chapter 15—pure static linking becomes structurally untenable. High-performance desktop rendering requires hardware acceleration, which inherently demands runtime communication with host-managed display servers (Wayland and X11) and kernel graphics drivers through proprietary or distribution-specific OpenGL and Vulkan user-space driver shims.

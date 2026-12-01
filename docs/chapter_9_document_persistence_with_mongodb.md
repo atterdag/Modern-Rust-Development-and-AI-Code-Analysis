@@ -1,3 +1,53 @@
+---
+title: "Chapter 9: Document Persistence with MongoDB"
+subtitle: "Asynchronous Document Storage, BSON Serialization, and Polyglot Persistence Architecture"
+aliases:
+  - "Chapter 9"
+description: "Adds MongoDB alongside PostgreSQL for polyglot persistence: BSON modeling with Serde, cursor streaming, optimistic concurrency control and aggregation pipelines for analytical rollups."
+type: "chapter"
+chapter: 9
+part: 3
+part_title: "Enterprise Backend Services, Persistence & Event Streaming"
+primary_domain: "Document Databases"
+reading_order: 11
+previous: "[[chapter_8_relational_persistence_with_postgresql_and_sqlx|Chapter 8]]"
+next: "[[chapter_10_event-driven_streaming_with_apache_kafka|Chapter 10]]"
+prerequisites:
+  - "[[chapter_7_production_rest_api_architecture_with_axum|Chapter 7]]"
+  - "[[chapter_8_relational_persistence_with_postgresql_and_sqlx|Chapter 8]]"
+recommended_prerequisites:
+  - "[[chapter_5_concurrency_foundations_and_asynchronous_runtime_mechanics|Chapter 5]]"
+assumed_knowledge:
+  - "Document database concepts"
+  - "Basic MongoDB usage"
+learning_objectives:
+  - "Decide which data belongs in relational versus document storage"
+  - "Configure the asynchronous MongoDB driver and connection pool"
+  - "Model BSON documents with custom Serde serializers"
+  - "Stream large result sets with cursors without exhausting memory"
+  - "Apply optimistic concurrency control and aggregation pipelines"
+key_concepts:
+  - "[[BSON]]"
+  - "[[Cursor Streaming]]"
+  - "[[Optimistic Concurrency Control]]"
+technologies:
+  - "mongodb (Rust driver)"
+  - "bson"
+  - "serde"
+  - "testcontainers-rs"
+deliverable: "The MongoTelemetryRepository storing semi-structured payloads and running analytical rollups alongside PostgreSQL."
+artifacts:
+  - "MongoTelemetryRepository"
+milestone_gate: "Gate 3: Data & Services Mastery (after Chapter 10)"
+learning_tracks:
+  - "Track A: Full Systems Architecture"
+  - "Track B: Backend Infrastructure & Data Engineering"
+external_resources: []
+tags:
+  - "chapter"
+  - "part-3"
+---
+
 # Chapter 9: Document Persistence with MongoDB — Asynchronous Document Storage, BSON Serialization, and Polyglot Persistence Architecture
 
 In Chapter 8, the telemetry platform introduced relational persistence through PostgreSQL and SQLx, establishing compile-time query verification, strict foreign-key integrity, and ACID transactional guarantees. However, real-world distributed telemetry streams rarely conform entirely to rigid, normalized tabular schemas. Production telemetry regularly ingests diverse, semi-structured data: arbitrary hardware sensor readings, nested operating system diagnostic state, dynamic runtime environment flags, and polymorphic crash dumps.

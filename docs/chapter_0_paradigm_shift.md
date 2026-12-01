@@ -1,3 +1,59 @@
+---
+title: "Chapter 0: Paradigm Shift"
+subtitle: "Comparative Systems Architecture Across Perl, Python, and Rust"
+aliases:
+  - "Chapter 0"
+description: "Re-anchors the mental model of Perl and Python engineers by comparing interpreted runtimes with Rust's native compilation, memory layout and failure handling, through side-by-side implementations of the same tasks."
+type: "chapter"
+chapter: 0
+part: 0
+part_title: "Foundational Overview and Systems Transition"
+primary_domain: "Paradigm Comparison"
+reading_order: 2
+previous: "[[foreword|Foreword]]"
+next: "[[chapter_1_getting_started_with_rust_development|Chapter 1]]"
+prerequisites: []
+recommended_prerequisites:
+  - "[[foreword|Foreword]]"
+assumed_knowledge:
+  - "Working experience with Perl or Python"
+  - "Basic command-line and text-processing skills"
+learning_objectives:
+  - "Contrast interpreted execution (Perl op-trees, CPython bytecode, the GIL) with LLVM-compiled native Rust"
+  - "Explain stack versus heap allocation and value versus reference binding"
+  - "Compare eager collection allocation with lazy iterator fusion"
+  - "Contrast exception unwinding with algebraic Result<T, E> error values"
+  - "Explain why Rust can run safely on many cores without a global interpreter lock"
+key_concepts:
+  - "[[Affine Type System]]"
+  - "[[Algebraic Data Types]]"
+  - "[[Borrowing and References]]"
+  - "[[Clippy]]"
+  - "[[Clone Trait]]"
+  - "[[Copy Trait]]"
+  - "[[Option and Result]]"
+  - "[[RAII and Drop]]"
+  - "[[Slices]]"
+  - "[[Smart Pointers]]"
+  - "[[Traits]]"
+technologies:
+  - "Perl"
+  - "Python"
+  - "Rust"
+  - "LLVM"
+deliverable: "Side-by-side Rosetta Stone implementations of log processing, collection aggregation and error handling in Perl, Python and Rust."
+artifacts: []
+milestone_gate: "Gate 1: Foundations Mastery (after Chapter 3)"
+learning_tracks:
+  - "Track A: Full Systems Architecture"
+  - "Track B: Backend Infrastructure & Data Engineering"
+external_resources:
+  - "Rust for Python Programmers (Microsoft)"
+tags:
+  - "chapter"
+  - "part-0"
+---
+
 # Chapter 0: Paradigm Shift — Comparative Systems Architecture Across Perl, Python, and Rust
 
 Moving from dynamic scripting languages like Perl and Python to systems programming in Rust represents far more than an adjustment in syntax. It requires an architectural re-anchoring of the developer's mental model regarding memory layout, execution lifecycles, and failure propagation. Scripting environments prioritize rapid prototyping by interposing heavyweight runtime virtual machines that manage memory allocation, resolve variable types dynamically, unwind call stacks during exceptions, and arbitrate thread access through process duplication or global execution locks. These runtime abstractions grant initial velocity but mask physical hardware realities.

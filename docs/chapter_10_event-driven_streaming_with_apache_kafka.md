@@ -1,3 +1,60 @@
+---
+title: "Chapter 10: Event-Driven Streaming with Apache Kafka"
+subtitle: "High-Throughput Ingestion, Consumer Groups, and Resilient Stream Processing in Rust"
+aliases:
+  - "Chapter 10"
+description: "Integrates Apache Kafka through rdkafka: asynchronous producers, partition routing and idempotence, consumer groups and cooperative-sticky rebalancing, backpressure and dead-letter queues."
+type: "chapter"
+chapter: 10
+part: 3
+part_title: "Enterprise Backend Services, Persistence & Event Streaming"
+primary_domain: "Event Streaming"
+reading_order: 12
+previous: "[[chapter_9_document_persistence_with_mongodb|Chapter 9]]"
+next: "[[chapter_11_parsing_and_interpreting_the_feel_protocol|Chapter 11]]"
+prerequisites:
+  - "[[chapter_5_concurrency_foundations_and_asynchronous_runtime_mechanics|Chapter 5]]"
+  - "[[chapter_7_production_rest_api_architecture_with_axum|Chapter 7]]"
+recommended_prerequisites:
+  - "[[chapter_8_relational_persistence_with_postgresql_and_sqlx|Chapter 8]]"
+  - "[[chapter_9_document_persistence_with_mongodb|Chapter 9]]"
+assumed_knowledge:
+  - "Publish/subscribe messaging concepts"
+  - "Basic Apache Kafka terminology (topics, partitions, consumer groups)"
+learning_objectives:
+  - "Bridge the C-based librdkafka driver with asynchronous Rust"
+  - "Route events by partition key with idempotent delivery"
+  - "Coordinate consumer groups through cooperative-sticky rebalancing"
+  - "Regulate throughput with bounded-channel backpressure"
+  - "Isolate poison-pill messages in a dead-letter queue"
+key_concepts:
+  - "[[anyhow]]"
+  - "[[Bounded vs Unbounded Channels]]"
+  - "[[Cancellation Safety]]"
+  - "[[Cooperative-Sticky Rebalance]]"
+  - "[[Dead-Letter Queue]]"
+  - "[[Partition Key Routing]]"
+  - "[[Producer Idempotence]]"
+  - "[[Tokio Runtime]]"
+  - "[[Zero-Copy Architecture]]"
+technologies:
+  - "Apache Kafka"
+  - "rdkafka"
+  - "librdkafka"
+  - "testcontainers-rs"
+deliverable: "A resilient Kafka stream processor that consumes events, validates them through the domain layer and handles rebalance revocations gracefully."
+artifacts:
+  - "telemetry-suite"
+milestone_gate: "Gate 3: Data & Services Mastery (after Chapter 10)"
+learning_tracks:
+  - "Track A: Full Systems Architecture"
+  - "Track B: Backend Infrastructure & Data Engineering"
+external_resources: []
+tags:
+  - "chapter"
+  - "part-3"
+---
+
 # Chapter 10: Event-Driven Streaming with Apache Kafka — High-Throughput Ingestion, Consumer Groups, and Resilient Stream Processing in Rust
 
 In distributed telemetry architectures, synchronous HTTP request-response cycles and scheduled database polling mechanisms inevitably encounter fundamental throughput and coupling boundaries. When thousands of heterogeneous edge nodes, microservices, and network appliances emit millions of metrics, security audits, and log records per second, forcing that traffic through synchronous REST endpoints or direct database writes risks cascading failures, connection pool exhaustion, and unacceptable tail latency.

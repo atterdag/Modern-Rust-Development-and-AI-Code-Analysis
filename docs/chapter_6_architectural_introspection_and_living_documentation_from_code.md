@@ -1,3 +1,61 @@
+---
+title: "Chapter 6: Architectural Introspection and Living Documentation from Code"
+aliases:
+  - "Chapter 6"
+description: "Treats source code as the authoritative architecture specification: executable doc-tests, compile-fail assertions, OpenAPI derived from types, dependency boundary linting and AST introspection with procedural macros."
+type: "chapter"
+chapter: 6
+part: 2
+part_title: "Codebase Architecture, Multi-Crate Monorepos & Living Documentation"
+primary_domain: "Living Documentation"
+reading_order: 8
+previous: "[[chapter_5_concurrency_foundations_and_asynchronous_runtime_mechanics|Chapter 5]]"
+next: "[[chapter_7_production_rest_api_architecture_with_axum|Chapter 7]]"
+prerequisites:
+  - "[[chapter_3_traits_generics_and_industrial_error_architecture|Chapter 3]]"
+  - "[[chapter_4_cargo_workspaces_multi-crate_monorepos_and_domain_modeling|Chapter 4]]"
+recommended_prerequisites:
+  - "[[chapter_5_concurrency_foundations_and_asynchronous_runtime_mechanics|Chapter 5]]"
+assumed_knowledge:
+  - "Experience with CI pipelines"
+  - "Basic familiarity with OpenAPI"
+learning_objectives:
+  - "Write executable documentation tests and compile-fail assertions"
+  - "Derive OpenAPI specifications from Rust types with utoipa"
+  - "Enforce dependency and licence boundaries with cargo-deny and Clippy configuration"
+  - "Inspect code structure with procedural macros using syn and quote"
+key_concepts:
+  - "[[Abstract Syntax Tree]]"
+  - "[[Cargo Workspace]]"
+  - "[[Clippy]]"
+  - "[[Compile-Fail Assertions]]"
+  - "[[Doc-Tests]]"
+  - "[[Living Documentation]]"
+  - "[[OpenTelemetry]]"
+  - "[[Software Bill of Materials]]"
+  - "[[Workspace Inheritance]]"
+technologies:
+  - "rustdoc"
+  - "utoipa"
+  - "cargo-deny"
+  - "clippy"
+  - "syn"
+  - "quote"
+deliverable: "An automated documentation pipeline that generates living OpenAPI specifications and structural topology models during CI."
+artifacts:
+  - "telemetry-suite"
+milestone_gate: "Gate 2: Architecture Mastery (after Chapter 6)"
+learning_tracks:
+  - "Track A: Full Systems Architecture"
+  - "Track C: Formal Verification & Enterprise Governance"
+external_resources:
+  - "Rust for Rustaceans (Jon Gjengset)"
+  - "Effective Rust (David Drysdale)"
+tags:
+  - "chapter"
+  - "part-2"
+---
+
 # Chapter 6: Architectural Introspection and Living Documentation from Code
 
 In enterprise systems engineering, the divergence between design documentation and running software represents one of the most persistent operational risks. External architecture diagrams, wiki specifications, and confluence records inevitably suffer from documentation drift: the moment an engineer updates a data structure, introduces an error path, or alters a network protocol without updating the corresponding wiki page, the documentation becomes active misinformation. In dynamically typed scripting ecosystems like Python or Perl, preventing this drift requires fragile runtime contract checkers, manual schema syncing scripts, or tedious pull-request audits.

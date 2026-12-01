@@ -1,3 +1,67 @@
+---
+title: "Chapter 3: Traits, Generics, and Industrial Error Architecture"
+subtitle: "Building Composable Infrastructure"
+aliases:
+  - "Chapter 3"
+description: "Replaces class hierarchies with traits and generics, compares static and dynamic dispatch, and builds a two-tier error architecture with thiserror and anyhow, producing a decoupled, trait-driven log pipeline with serde serialization."
+type: "chapter"
+chapter: 3
+part: 1
+part_title: "Core Language & Systems Memory Architecture"
+primary_domain: "Traits & Errors"
+reading_order: 5
+previous: "[[chapter_2_demystifying_the_borrow_checker|Chapter 2]]"
+next: "[[chapter_4_cargo_workspaces_multi-crate_monorepos_and_domain_modeling|Chapter 4]]"
+prerequisites:
+  - "[[chapter_1_getting_started_with_rust_development|Chapter 1]]"
+  - "[[chapter_2_demystifying_the_borrow_checker|Chapter 2]]"
+recommended_prerequisites: []
+assumed_knowledge:
+  - "Familiarity with interfaces or polymorphism in another language"
+learning_objectives:
+  - "Define traits and generic bounds with impl Trait and where clauses"
+  - "Choose between monomorphization (static dispatch) and dyn Trait (dynamic dispatch, fat pointers)"
+  - "Implement standard library traits such as Display, TryFrom and Iterator"
+  - "Model domain errors with thiserror and add application context with anyhow"
+  - "Serialize structured data with serde"
+key_concepts:
+  - "[[anyhow]]"
+  - "[[Associated Types]]"
+  - "[[Clone Trait]]"
+  - "[[Context Enrichment]]"
+  - "[[Dynamically Sized Types and Fat Pointers]]"
+  - "[[Lifetime Elision]]"
+  - "[[Monomorphization]]"
+  - "[[Option and Result]]"
+  - "[[Orphan Rule]]"
+  - "[[Pattern Matching]]"
+  - "[[Question Mark Operator]]"
+  - "[[thiserror]]"
+  - "[[Trait Bounds]]"
+  - "[[Trait Objects]]"
+  - "[[Traits]]"
+technologies:
+  - "serde"
+  - "serde_json"
+  - "thiserror"
+  - "anyhow"
+deliverable: "A decoupled, trait-driven log processing pipeline with pluggable sources, custom iterator streaming and structured JSON serialization."
+artifacts:
+  - "log-inspector"
+milestone_gate: "Gate 1: Foundations Mastery (after Chapter 3)"
+learning_tracks:
+  - "Track A: Full Systems Architecture"
+  - "Track B: Backend Infrastructure & Data Engineering"
+  - "Track C: Formal Verification & Enterprise Governance"
+external_resources:
+  - "The Rust Programming Language (\"The Book\")"
+  - "Rustlings & 100 Exercises to Learn Rust"
+  - "Effective Rust (David Drysdale)"
+tags:
+  - "chapter"
+  - "part-1"
+---
+
 # Chapter 3: Traits, Generics, and Industrial Error Architecture — Building Composable Infrastructure
 
 In Chapter 1, we introduced the fundamental syntax, data structures, and basic error-handling primitives of Rust through our command-line telemetry tool, `log-inspector`. In Chapter 2, we dissected Rust's memory model, demonstrating how ownership, affine move semantics, shared versus exclusive borrowing, and lifetime parameters (`'a`) enable zero-copy log slice inspection without a runtime garbage collector.

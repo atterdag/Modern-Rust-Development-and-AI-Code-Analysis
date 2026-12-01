@@ -1,3 +1,63 @@
+---
+title: "Chapter 5: Concurrency Foundations and Asynchronous Runtime Mechanics"
+aliases:
+  - "Chapter 5"
+description: "Covers Rust's compile-time concurrency contract (Send and Sync), shared state and channels, the anatomy of Future, pinning and wakers, and the Tokio scheduler, ending in an asynchronous multi-tenant ingestion pipeline."
+type: "chapter"
+chapter: 5
+part: 2
+part_title: "Codebase Architecture, Multi-Crate Monorepos & Living Documentation"
+primary_domain: "Concurrency & Async"
+reading_order: 7
+previous: "[[chapter_4_cargo_workspaces_multi-crate_monorepos_and_domain_modeling|Chapter 4]]"
+next: "[[chapter_6_architectural_introspection_and_living_documentation_from_code|Chapter 6]]"
+prerequisites:
+  - "[[chapter_2_demystifying_the_borrow_checker|Chapter 2]]"
+  - "[[chapter_3_traits_generics_and_industrial_error_architecture|Chapter 3]]"
+  - "[[chapter_4_cargo_workspaces_multi-crate_monorepos_and_domain_modeling|Chapter 4]]"
+recommended_prerequisites: []
+assumed_knowledge:
+  - "General understanding of threads, locks and asynchronous I/O"
+learning_objectives:
+  - "Explain how Send and Sync rule out data races at compile time"
+  - "Share state with Arc<Mutex<T>> and Arc<RwLock<T>> and handle lock poisoning"
+  - "Decouple pipeline stages with bounded channels"
+  - "Describe the Future trait, Poll, Pin<&mut Self> and wakers"
+  - "Reason about Tokio's work-stealing scheduler, cooperative yielding and cancellation safety"
+key_concepts:
+  - "[[Aliasing XOR Mutability]]"
+  - "[[Bounded vs Unbounded Channels]]"
+  - "[[Cancellation Safety]]"
+  - "[[Future Trait]]"
+  - "[[Interior Mutability]]"
+  - "[[Lock Poisoning]]"
+  - "[[Marker Traits]]"
+  - "[[Move Semantics]]"
+  - "[[Pinning]]"
+  - "[[Poll Enum]]"
+  - "[[Smart Pointers]]"
+  - "[[Tokio Runtime]]"
+  - "[[Trait Bounds]]"
+technologies:
+  - "std::thread"
+  - "std::sync"
+  - "tokio"
+  - "tokio-util"
+deliverable: "An asynchronous ingestion pipeline that processes multi-tenant telemetry streams concurrently with bounded channels and graceful cancellation."
+artifacts:
+  - "telemetry-suite"
+milestone_gate: "Gate 2: Architecture Mastery (after Chapter 6)"
+learning_tracks:
+  - "Track A: Full Systems Architecture"
+  - "Track B: Backend Infrastructure & Data Engineering"
+external_resources:
+  - "Google Comprehensive Rust"
+  - "Rust Atomics and Locks (Mara Bos)"
+tags:
+  - "chapter"
+  - "part-2"
+---
+
 # Chapter 5: Concurrency Foundations and Asynchronous Runtime Mechanics
 
 Modern infrastructure engineering demands software capable of saturating multi-core hardware while servicing tens of thousands of concurrent I/O streams without catastrophic memory expansion. In dynamic scripting environments such as Python, true CPU-bound parallelism is constrained by the Global Interpreter Lock (GIL), forcing teams into heavy, multi-process architectures that incur severe inter-process communication (IPC) serialization costs. Conversely, in unconstrained native environments like C and C++, multithreading introduces non-deterministic data races, lock contention deadlocks, and subtle memory corruption bugs that elude static analysis.
