@@ -1,6 +1,5 @@
 # Rust to rule them all!
 
-![[Rust to rule them all.jpeg]]
+![[rust-to-rule-them-all.jpeg]]
 
-*Why Rust?*
-
+_Why Rust?_
