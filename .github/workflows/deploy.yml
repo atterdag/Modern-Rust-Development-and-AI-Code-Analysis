@@ -38,6 +38,11 @@ jobs:
       # only this build checkout; the notes in the repository are unchanged.
       - name: Link glossary terms
         run: python3 .github/scripts/link_glossary.py .
+      # Shows each title once: drops the note's own "# heading" (Quartz
+      # already prints the title) and puts the subtitle under the title.
+      # Runs after linking, which never touches headings.
+      - name: Replace page headings with subtitles
+        run: python3 .github/scripts/page_titles.py .
       - uses: quartz-community/action@v1
         with:
           directory: . # the vault is the repository root

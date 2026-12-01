@@ -25,6 +25,21 @@ html {
   }
 }
 
+// Subtitle under the page title, added by .github/scripts/page_titles.py.
+.page-subtitle {
+  margin: -0.25rem 0 1.75rem;
+  font-family: var(--headerFont);
+  font-size: 1.3rem;
+  line-height: 1.35;
+  font-weight: 500;
+  color: var(--darkgray);
+  max-width: 40em;
+
+  & code {
+    font-size: 0.9em;
+  }
+}
+
 // Keep lines readable: the article grows with the font size, so it holds
 // about the same number of characters per line on every screen.
 .center > article {
