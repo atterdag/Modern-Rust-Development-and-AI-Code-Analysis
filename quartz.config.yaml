@@ -17,8 +17,27 @@ configuration:
     - .vscode
     - .github
     - .directory
+    - quartz
+    - quartz.config.yaml
 plugins:
   # The custom domain belongs to the atterdag.github.io repository; this
   # site must not write a CNAME file of its own.
   - source: "@quartz-community/cname"
     enabled: false
+  # Frontmatter is curriculum metadata for authors and tools, not for readers.
+  - source: "@quartz-community/note-properties"
+    enabled: false
+  # Sort by first tag, Z to A, so the Foreword (tag "foreword") comes before
+  # the chapters (tag "chapter"); chapters then sort by title in natural order.
+  - source: "@quartz-community/explorer"
+    enabled: true
+    options:
+      sort:
+        - folder
+        - by: tag
+          firstTagOnly: true
+          direction: desc
+        - title
+    layout:
+      position: left
+      priority: 50

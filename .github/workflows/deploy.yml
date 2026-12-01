@@ -24,6 +24,10 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0 # full history, for created and modified dates
+      # Links the first mention of each glossary term on every page. Edits
+      # only this build checkout; the notes in the repository are unchanged.
+      - name: Link glossary terms
+        run: python3 .github/scripts/link_glossary.py .
       - uses: quartz-community/action@v1
         with:
           directory: . # the vault is the repository root

@@ -1,0 +1,32 @@
+@use "./variables.scss" as *;
+
+// Copied over Quartz's own custom.scss by the Quartz GitHub Action.
+// Scales the site with the window: text grows from 16px on laptops to 22px on
+// large monitors, and the page and side panels widen with it.
+
+html {
+  // 16px up to about 1330px wide, then grows to 22px at about 2330px.
+  font-size: clamp(16px, calc(0.6vw + 8px), 22px);
+}
+
+.page {
+  max-width: min(100vw, 2600px);
+  padding: 0 clamp(0px, 1.5vw, 48px);
+  box-sizing: border-box;
+
+  & > #quartz-body {
+    @media all and ($desktop) {
+      grid-template-columns: clamp(280px, 17vw, 440px) minmax(0, 1fr) clamp(280px, 17vw, 440px);
+      column-gap: clamp(5px, 1.5vw, 48px);
+    }
+    @media all and ($tablet) {
+      grid-template-columns: clamp(260px, 26vw, 340px) minmax(0, 1fr);
+    }
+  }
+}
+
+// Keep lines readable: the article grows with the font size, so it holds
+// about the same number of characters per line on every screen.
+.center > article {
+  max-width: 48em;
+}
