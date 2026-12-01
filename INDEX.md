@@ -1,3 +1,35 @@
+---
+title: "Rust Learning Path Primer"
+aliases:
+  - "Learning Path Primer"
+  - "Rust Learning Path Primer"
+description: "The navigation guide to the curriculum: its spiral structure, the syllabus of every chapter, companion books, study protocol, milestone gates and three reading tracks."
+type: "index"
+audience:
+  - "Software engineers moving from Perl, Python or other dynamic languages to Rust"
+  - "Engineers building distributed backend, rule-engine, frontend and desktop systems in Rust"
+parts:
+  - "Foundational Overview and Systems Transition"
+  - "Part 1: Core Language & Systems Memory Architecture"
+  - "Part 2: Codebase Architecture, Multi-Crate Monorepos & Living Documentation"
+  - "Part 3: Enterprise Backend Services, Persistence & Event Streaming"
+  - "Part 4: Business Rule Engines & Formal Verification (DMN & FEEL)"
+  - "Part 5: Web Frontends & Native Linux Desktop Applications"
+  - "Part 6: Hardened Packaging, Containerization & Production Operations"
+learning_tracks:
+  - "Track A: Full Systems Architecture"
+  - "Track B: Backend Infrastructure & Data Engineering"
+  - "Track C: Formal Verification & Enterprise Governance"
+milestone_gates:
+  - "Gate 1: Foundations Mastery (after Chapter 3)"
+  - "Gate 2: Architecture Mastery (after Chapter 6)"
+  - "Gate 3: Data & Services Mastery (after Chapter 10)"
+  - "Gate 4: Enterprise Systems Mastery (after Chapter 17)"
+start_here: "[[foreword|Foreword]]"
+tags:
+  - "index"
+---
+
 # Rust Learning Path Primer: Navigating Your Educational Journey
 
 Mastering systems programming in Rust requires a fundamental re-anchoring of mental models, particularly for software engineers accustomed to the implicit runtimes, garbage collection, and dynamic duck-typing of Python, Perl, and Unix shell environments. Where scripting languages optimize for rapid early prototyping by concealing memory layouts, pointer dereferencing, and execution thread boundaries behind runtime interpreters, Rust surfaces hardware realities directly to compile time.
@@ -33,10 +65,6 @@ The Studio curriculum addresses this challenge through an expanding enterprise a
         ▼
 [Part VI: Hardened Packaging & Production Operations]
   Chapters 16-17: Musl Static Containers, Distroless OCI, Flatpak/AppImage, OpenTelemetry
-        │
-        ▼
-[Capstone Reference]
-  Master Systems Architecture Glossary
 ```
 
 By maintaining continuity of domain entities across all eighteen chapters, the learning path eliminates the cognitive overhead of learning new business scenarios for every topic. You observe directly how a zero-copy string slice (`&'a str`) designed in Chapter 2 evolves into a monomorphized trait bound in Chapter 3, an abstracted domain entity within a multi-crate workspace in Chapter 4, a compile-time verified database record in Chapter 8, an AST node in Chapter 11, a reactive client-side signal in Chapter 14, and a serialized metric in a production container in Chapter 16.
@@ -185,19 +213,19 @@ The curriculum is structured across six progressive tiers, bookended by a founda
 
 To maximize learning velocity, your study of the Studio chapters should be paired with established, high-quality texts from the broader Rust ecosystem. The table below correlates external canonical resources with the specific phases of the Studio curriculum.
 
-|   |   |   |   |
-|---|---|---|---|
-|External Canonical Resource|Author / Provider|Pedagogical Role|Aligned Studio Chapters|
-|**The Rust Programming Language** ("The Book")|Steve Klabnik, Carol Nichols, Chris Krycho|Foundational language syntax, scalar types, ownership basics, and standard library collections.|Chapter 1, Chapter 2, Chapter 3|
-|**Brown Interactive Visualized Rust Book**|Brown University (Will Crichton et al.)|Interactive visualizations of ownership transfers, borrow lifetimes, and aliasing rules.|Chapter 2|
-|**Google Comprehensive Rust**|Android Platform Team (Martin Geisler)|Fast-paced, high-density curriculum for experienced engineers covering fundamentals and concurrency.|Chapter 1, Chapter 2, Chapter 5|
-|**Rustlings & 100 Exercises to Learn Rust**|Rust Team / Luca Palmieri (Mainmatter)|Deliberate compiler error resolution practice; building muscle memory for borrow checking.|Chapter 1, Chapter 2, Chapter 3|
-|**Rust for Python Programmers**|Microsoft Open Source Training|Direct paradigm translation from Python runtime concepts to compiled Rust constructs.|Chapter 0, Chapter 1, Chapter 4|
-|**Zero to Production in Rust**|Luca Palmieri|Practical backend engineering: Actix/Axum, PostgreSQL, tracing, error handling, and deployment.|Chapter 7, Chapter 8, Chapter 16|
-|**Rust for Rustaceans**|Jon Gjengset|Advanced type system mechanics, memory layouts, unsafe contracts, and macro metaprogramming.|Chapter 4, Chapter 6, Chapter 11|
-|**Effective Rust**|David Drysdale|35 practical engineering guidelines focusing on type design, iteration, and library architecture.|Chapter 3, Chapter 4, Chapter 6|
-|**Rust Atomics and Locks**|Mara Bos|Deep dive into low-level memory synchronization, hardware barriers, and thread concurrency.|Chapter 5|
-|**Slint / Leptos Official Documentation**|Slint Project / Greg Johnston|Modern declarative UI architectures, fine-grained reactivity, and native desktop windowing.|Chapter 14, Chapter 15|
+|                                                |                                            |                                                                                                      |                                  |
+|------------------------------------------------|--------------------------------------------|------------------------------------------------------------------------------------------------------|----------------------------------|
+| External Canonical Resource                    | Author / Provider                          | Pedagogical Role                                                                                     | Aligned Studio Chapters          |
+| **The Rust Programming Language** ("The Book") | Steve Klabnik, Carol Nichols, Chris Krycho | Foundational language syntax, scalar types, ownership basics, and standard library collections.      | Chapter 1, Chapter 2, Chapter 3  |
+| **Brown Interactive Visualized Rust Book**     | Brown University (Will Crichton et al.)    | Interactive visualizations of ownership transfers, borrow lifetimes, and aliasing rules.             | Chapter 2                        |
+| **Google Comprehensive Rust**                  | Android Platform Team (Martin Geisler)     | Fast-paced, high-density curriculum for experienced engineers covering fundamentals and concurrency. | Chapter 1, Chapter 2, Chapter 5  |
+| **Rustlings & 100 Exercises to Learn Rust**    | Rust Team / Luca Palmieri (Mainmatter)     | Deliberate compiler error resolution practice; building muscle memory for borrow checking.           | Chapter 1, Chapter 2, Chapter 3  |
+| **Rust for Python Programmers**                | Microsoft Open Source Training             | Direct paradigm translation from Python runtime concepts to compiled Rust constructs.                | Chapter 0, Chapter 1, Chapter 4  |
+| **Zero to Production in Rust**                 | Luca Palmieri                              | Practical backend engineering: Actix/Axum, PostgreSQL, tracing, error handling, and deployment.      | Chapter 7, Chapter 8, Chapter 16 |
+| **Rust for Rustaceans**                        | Jon Gjengset                               | Advanced type system mechanics, memory layouts, unsafe contracts, and macro metaprogramming.         | Chapter 4, Chapter 6, Chapter 11 |
+| **Effective Rust**                             | David Drysdale                             | 35 practical engineering guidelines focusing on type design, iteration, and library architecture.    | Chapter 3, Chapter 4, Chapter 6  |
+| **Rust Atomics and Locks**                     | Mara Bos                                   | Deep dive into low-level memory synchronization, hardware barriers, and thread concurrency.          | Chapter 5                        |
+| **Slint / Leptos Official Documentation**      | Slint Project / Greg Johnston              | Modern declarative UI architectures, fine-grained reactivity, and native desktop windowing.          | Chapter 14, Chapter 15           |
 
 ## 4. Pacing Strategies and Daily Study Protocols
 
@@ -230,29 +258,29 @@ As you progress through the chapters, use these four verification checkpoints to
 
 The matrix below provides the operational index mapping every chapter in Studio to its target domain, technical invariants, and hands-on deliverables.
 
-|   |   |   |   |
-|---|---|---|---|
-|Chapter / Artifact|Primary Domain|Critical Compiler & Systems Invariants|Practical Deliverable|
-|**Foreword**|AI Code Analysis|Compile-time verification loop; eliminating hallucinated runtime errors.|AI Code Quality Report|
-|**Chapter 0**|Paradigm Comparison|Stack vs. heap; affine moves; lazy iterators vs. eager allocations.|Multi-language Rosetta Stone|
-|**Chapter 1**|Language Basics|Scalar bit-widths; immutability; expression blocks; pattern matching.|`log-inspector` CLI v1|
-|**Chapter 2**|Memory & Borrowing|Move semantics (`E0382`); aliasing XOR mutability (`E0502`); lifetimes (`'a`).|Zero-copy `log-inspector` v2|
-|**Chapter 3**|Traits & Errors|Monomorphization vs. `dyn Trait`; `thiserror` enums; `anyhow` context.|Decoupled parsing engine|
-|**Chapter 4**|Monorepo Architecture|Cargo workspaces; Newtype validation; Type-State compile-time state machines.|`telemetry-suite` workspace|
-|**Chapter 5**|Concurrency & Async|`Send`/`Sync`; `Pin<&mut Self>`; Tokio work-stealing; cancellation safety.|Async multi-tenant pipeline|
-|**Chapter 6**|Living Documentation|Doc-tests (`cargo test --doc`); `utoipa` OpenAPI; `cargo-deny` boundary checks.|Compile-time living API spec|
-|**Chapter 7**|REST Microservices|Axum extractors; `State(Arc<AppState>)`; Tower middleware; socketless tests.|`telemetry-api` service|
-|**Chapter 8**|Relational Databases|Compile-time SQL verification (`query!`); connection pools; RAII transactions.|PostgreSQL persistence layer|
-|**Chapter 9**|Document Databases|BSON Serde modeling; cursor streams; Optimistic Concurrency Control.|MongoDB persistence layer|
-|**Chapter 10**|Event Streaming|`rdkafka` C-bindings; cooperative-sticky rebalance; backpressure; DLQs.|Kafka streaming processor|
-|**Chapter 11**|Grammar Parsing|`nom` parser combinators; borrowed AST nodes; `rust_decimal`; 3-value logic.|`feel-engine` DSL parser|
-|**Chapter 12**|Decision Tables|Streaming XML parsing; DMN hit policies (`Unique`, `Collect`); DRG graph sorting.|`dmn-engine` rule executor|
-|**Chapter 13**|Solution Verification|`syn` AST introspection; DMN architectural rules; CI compliance subcommands.|`arch-verifier` CI tool|
-|**Chapter 14**|WebAssembly (WASM)|`wasm-bindgen`; Leptos reactive signals; universal shared domain code; SSR.|`telemetry-web` WASM UI|
-|**Chapter 15**|Linux Desktop GUIs|Retained-mode Slint; Wayland/X11 rendering; Tokio-to-GUI channel bridging.|`telemetry-desktop` Linux app|
-|**Chapter 16**|Hardened Containers|Musl static linking; `cargo-chef`; Distroless/scratch; PID 1 signal hooks.|Sub-20MB Zero-CVE OCI image|
-|**Chapter 17**|Desktop Packaging & Ops|Glibc ABI; Flatpak/AppImage; `libloading` GPU fallback; OpenTelemetry tracing.|Production binary packages|
-|**Glossary**|Comprehensive Ref|Systems definitions, execution mechanics, and chapter cross-references.|Master Systems Glossary|
+|                    |                         |                                                                                   |                               |
+|--------------------|-------------------------|-----------------------------------------------------------------------------------|-------------------------------|
+| Chapter / Artifact | Primary Domain          | Critical Compiler & Systems Invariants                                            | Practical Deliverable         |
+| **Foreword**       | AI Code Analysis        | Compile-time verification loop; eliminating hallucinated runtime errors.          | AI Code Quality Report        |
+| **Chapter 0**      | Paradigm Comparison     | Stack vs. heap; affine moves; lazy iterators vs. eager allocations.               | Multi-language Rosetta Stone  |
+| **Chapter 1**      | Language Basics         | Scalar bit-widths; immutability; expression blocks; pattern matching.             | `log-inspector` CLI v1        |
+| **Chapter 2**      | Memory & Borrowing      | Move semantics (`E0382`); aliasing XOR mutability (`E0502`); lifetimes (`'a`).    | Zero-copy `log-inspector` v2  |
+| **Chapter 3**      | Traits & Errors         | Monomorphization vs. `dyn Trait`; `thiserror` enums; `anyhow` context.            | Decoupled parsing engine      |
+| **Chapter 4**      | Monorepo Architecture   | Cargo workspaces; Newtype validation; Type-State compile-time state machines.     | `telemetry-suite` workspace   |
+| **Chapter 5**      | Concurrency & Async     | `Send`/`Sync`; `Pin<&mut Self>`; Tokio work-stealing; cancellation safety.        | Async multi-tenant pipeline   |
+| **Chapter 6**      | Living Documentation    | Doc-tests (`cargo test --doc`); `utoipa` OpenAPI; `cargo-deny` boundary checks.   | Compile-time living API spec  |
+| **Chapter 7**      | REST Microservices      | Axum extractors; `State(Arc<AppState>)`; Tower middleware; socketless tests.      | `telemetry-api` service       |
+| **Chapter 8**      | Relational Databases    | Compile-time SQL verification (`query!`); connection pools; RAII transactions.    | PostgreSQL persistence layer  |
+| **Chapter 9**      | Document Databases      | BSON Serde modeling; cursor streams; Optimistic Concurrency Control.              | MongoDB persistence layer     |
+| **Chapter 10**     | Event Streaming         | `rdkafka` C-bindings; cooperative-sticky rebalance; backpressure; DLQs.           | Kafka streaming processor     |
+| **Chapter 11**     | Grammar Parsing         | `nom` parser combinators; borrowed AST nodes; `rust_decimal`; 3-value logic.      | `feel-engine` DSL parser      |
+| **Chapter 12**     | Decision Tables         | Streaming XML parsing; DMN hit policies (`Unique`, `Collect`); DRG graph sorting. | `dmn-engine` rule executor    |
+| **Chapter 13**     | Solution Verification   | `syn` AST introspection; DMN architectural rules; CI compliance subcommands.      | `arch-verifier` CI tool       |
+| **Chapter 14**     | WebAssembly (WASM)      | `wasm-bindgen`; Leptos reactive signals; universal shared domain code; SSR.       | `telemetry-web` WASM UI       |
+| **Chapter 15**     | Linux Desktop GUIs      | Retained-mode Slint; Wayland/X11 rendering; Tokio-to-GUI channel bridging.        | `telemetry-desktop` Linux app |
+| **Chapter 16**     | Hardened Containers     | Musl static linking; `cargo-chef`; Distroless/scratch; PID 1 signal hooks.        | Sub-20MB Zero-CVE OCI image   |
+| **Chapter 17**     | Desktop Packaging & Ops | Glibc ABI; Flatpak/AppImage; `libloading` GPU fallback; OpenTelemetry tracing.    | Production binary packages    |
+| **Glossary**       | Comprehensive Ref       | Systems definitions, execution mechanics, and chapter cross-references.           | Master Systems Glossary       |
 
 ## 6. Recommended Traversal Pathways
 
