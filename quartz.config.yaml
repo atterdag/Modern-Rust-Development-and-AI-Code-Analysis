@@ -4,9 +4,9 @@
 extends: default
 configuration:
   pageTitle: Modern Rust Development and AI Code Analysis
-  # Project Pages under the atterdag.github.io user site, which serves the
-  # custom domain atterdag.lemche.net.
-  baseUrl: atterdag.lemche.net/Modern-Rust-Development-and-AI-Code-Analysis
+  # Project Pages under the atterdag.github.io user site, which serves
+  # https://atterdag.github.io (no custom domain).
+  baseUrl: atterdag.github.io/Modern-Rust-Development-and-AI-Code-Analysis
   analytics: null
   ignorePatterns:
   - private
